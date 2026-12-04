@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Airport Lighting Systems: Advanced Aviation Quiz (50 Questions)</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --surface: #131c31;
+    --surface-hover: #1a2642;
+    --border: #263554;
+    --text: #e2e8f0;
+    --text-muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-dark: #0284c7;
+    --amber: #f59e0b;
+    --green: #10b981;
+    --red: #ef4444;
+    --blue-light: #3b82f6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .header-title h1 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+  }
+  .header-title p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+  .header-title a {
+    color: var(--amber);
+    text-decoration: none;
+  }
+  .header-title a:hover { text-decoration: underline; }
+  .hud {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+  .timer-box {
+    background: #0f172a;
+    border: 1px solid var(--border);
+    padding: 0.45rem 0.9rem;
+    border-radius: 6px;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--green);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .timer-box.warning { color: var(--amber); border-color: var(--amber); }
+  .timer-box.danger { color: var(--red); border-color: var(--red); animation: pulse 1s infinite; }
+  @keyframes pulse { 50% { opacity: 0.6; } }
+  .progress-stat {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+  .progress-stat span {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  main {
+    flex: 1;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 1.5rem;
+    display: grid;
+    grid-template-columns: 1fr 290px;
+    gap: 1.5rem;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    main { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.75rem;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+  }
+
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.75rem;
+  }
+  .q-badge {
+    background: rgba(56, 189, 248, 0.15);
+    color: var(--accent);
+    padding: 0.25rem 0.65rem;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+  .flag-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 0.3rem 0.7rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.15s;
+  }
+  .flag-btn:hover { border-color: var(--amber); color: var(--amber); }
+  .flag-btn.flagged { background: rgba(245, 158, 11, 0.15); border-color: var(--amber); color: var(--amber); }
+
+  .q-text {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    color: #f8fafc;
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+  .option-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 1rem 1.1rem;
+    background: #0f172a;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: left;
+    color: var(--text);
+    font-size: 0.98rem;
+  }
+  .option-item:hover {
+    background: var(--surface-hover);
+    border-color: var(--accent);
+  }
+  .option-item.selected {
+    background: rgba(56, 189, 248, 0.12);
+    border-color: var(--accent);
+  }
+  .option-num {
+    min-width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+  .option-item.selected .option-num {
+    background: var(--accent);
+    color: #0b1120;
+    border-color: var(--accent);
+  }
+
+  .controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .btn {
+    padding: 0.6rem 1.15rem;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.15s;
+  }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-secondary {
+    background: #1e293b;
+    color: var(--text);
+    border-color: var(--border);
+  }
+  .btn-secondary:hover:not(:disabled) { background: #293548; }
+  .btn-skip {
+    background: rgba(245, 158, 11, 0.12);
+    color: var(--amber);
+    border-color: rgba(245, 158, 11, 0.4);
+  }
+  .btn-skip:hover { background: rgba(245, 158, 11, 0.22); }
+  .btn-primary {
+    background: var(--accent);
+    color: #0b1120;
+  }
+  .btn-primary:hover:not(:disabled) { background: #7dd3fc; }
+  .btn-submit {
+    background: var(--green);
+    color: #052e16;
+  }
+  .btn-submit:hover { background: #34d399; }
+
+  /* Navigator Sidebar */
+  .nav-panel h2 {
+    font-size: 0.95rem;
+    margin-bottom: 0.75rem;
+    color: var(--text);
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+  }
+  .legend-item { display: flex; align-items: center; gap: 0.35rem; }
+  .dot { width: 10px; height: 10px; border-radius: 2px; }
+  .dot.ans { background: var(--accent); }
+  .dot.skip { background: var(--amber); }
+  .dot.unans { background: #1e293b; border: 1px solid var(--border); }
+
+  .q-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.45rem;
+    margin-bottom: 1.25rem;
+  }
+  .q-cell {
+    aspect-ratio: 1;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    background: #0f172a;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: all 0.12s;
+  }
+  .q-cell:hover { border-color: var(--accent); color: var(--text); }
+  .q-cell.current { outline: 2px solid #f8fafc; outline-offset: 1px; }
+  .q-cell.answered { background: rgba(56, 189, 248, 0.25); border-color: var(--accent); color: #f8fafc; }
+  .q-cell.skipped { background: rgba(245, 158, 11, 0.2); border-color: var(--amber); color: var(--amber); }
+  .q-cell.flagged::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--red);
+  }
+
+  /* Intro & Results Screens */
+  .full-container {
+    max-width: 960px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+    width: 100%;
+  }
+  .intro-card h2 {
+    font-size: 1.6rem;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+  .rules-list {
+    margin: 1.25rem 0 1.75rem 1.25rem;
+    color: var(--text-muted);
+  }
+  .rules-list li { margin-bottom: 0.5rem; }
+  .rules-list strong { color: var(--text); }
+
+  .score-banner {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+  .stat-box {
+    background: #0f172a;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+    text-align: center;
+  }
+  .stat-val { font-size: 1.75rem; font-weight: 800; }
+  .stat-lbl { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
+  .filter-bar {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+  }
+  .filter-btn {
+    background: #0f172a;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 0.4rem 0.85rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.85rem;
+  }
+  .filter-btn.active {
+    background: var(--accent);
+    color: #0b1120;
+    border-color: var(--accent);
+    font-weight: 600;
+  }
+
+  .review-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.4rem;
+    margin-bottom: 1.25rem;
+  }
+  .review-item.correct-card { border-left: 4px solid var(--green); }
+  .review-item.incorrect-card { border-left: 4px solid var(--red); }
+  .review-item.unanswered-card { border-left: 4px solid var(--amber); }
+
+  .review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.65rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  .status-pill {
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.78rem;
+  }
+  .status-correct { background: rgba(16, 185, 129, 0.15); color: var(--green); }
+  .status-incorrect { background: rgba(239, 68, 68, 0.15); color: var(--red); }
+  .status-unanswered { background: rgba(245, 158, 11, 0.15); color: var(--amber); }
+
+  .review-q {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: #f8fafc;
+  }
+  .review-opt {
+    padding: 0.75rem 0.9rem;
+    border-radius: 6px;
+    margin-bottom: 0.6rem;
+    border: 1px solid var(--border);
+    background: #0f172a;
+    font-size: 0.92rem;
+  }
+  .review-opt.is-correct {
+    border-color: var(--green);
+    background: rgba(16, 185, 129, 0.08);
+  }
+  .review-opt.is-wrong-pick {
+    border-color: var(--red);
+    background: rgba(239, 68, 68, 0.08);
+  }
+  .opt-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+  }
+  .opt-tag {
+    font-size: 0.72rem;
+    padding: 0.15rem 0.45rem;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+  .tag-correct { background: var(--green); color: #052e16; }
+  .tag-user { background: var(--red); color: #fff; }
+  .opt-exp {
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    padding-left: 0.5rem;
+    border-left: 2px solid var(--border);
+  }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-title">
+    <h1>AIRPORT LIGHTING SYSTEMS — MASTER EXAM</h1>
+    <p>Source Reference: <a href="https://www.youtube.com/watch?v=prG64gqsrvM" target="_blank" rel="noopener">Field Manual — Every Airport Light Explained</a></p>
+  </div>
+  <div class="hud" id="hud" style="display:none;">
+    <div class="progress-stat">Answered: <span id="answered-count">0</span> / 50</div>
+    <div class="timer-box" id="timer-box">⏱ <span id="timer-display">50:00</span></div>
+  </div>
+</header>
+
+<!-- INTRO SCREEN -->
+<div id="intro-screen" class="full-container">
+  <div class="card intro-card">
+    <h2>50-Question Comprehensive Airfield Lighting Assessment</h2>
+    <p>This examination tests deep operational, photometric, regulatory, and historical knowledge of all 20 airfield lighting systems covered in the Field Manual briefing.</p>
+    <ul class="rules-list">
+      <li><strong>Duration & Volume:</strong> 50 unique, non-repeating multiple-choice questions with a strict <strong>50-minute</strong> countdown timer.</li>
+      <li><strong>Full Navigation & Skipping:</strong> Skip any question and return to it at any point before submitting or before time expires using the Question Navigator grid.</li>
+      <li><strong>Dynamic Answer Shuffling:</strong> Answer positions (Options 1–4) are randomized on every page refresh, with strict anti-streak logic ensuring consecutive questions never share the same correct option number.</li>
+      <li><strong>Comprehensive Post-Exam Debrief:</strong> Upon submission or timeout, receive a complete breakdown of every question, including detailed explanations for why each correct and incorrect option is right or wrong.</li>
+    </ul>
+    <button class="btn btn-primary" onclick="startQuiz()">Begin 50-Minute Examination</button>
+  </div>
+</div>
+
+<!-- ACTIVE QUIZ SCREEN -->
+<main id="quiz-screen" class="hidden">
+  <section class="card">
+    <div class="q-meta">
+      <span class="q-badge" id="q-number-label">Question 1 of 50</span>
+      <span id="q-topic-label" style="color: var(--text-muted); font-weight: 500;">Topic</span>
+      <button class="flag-btn" id="flag-btn" onclick="toggleFlag()">⚑ Flag for Review</button>
+    </div>
+    <div class="q-text" id="q-text"></div>
+    <div class="options-list" id="options-container"></div>
+    <div class="controls">
+      <div style="display:flex; gap:0.5rem;">
+        <button class="btn btn-secondary" id="prev-btn" onclick="navigate(-1)">← Previous</button>
+        <button class="btn btn-skip" id="skip-btn" onclick="skipQuestion()">Skip Question</button>
+      </div>
+      <div style="display:flex; gap:0.5rem;">
+        <button class="btn btn-primary" id="next-btn" onclick="navigate(1)">Next →</button>
+        <button class="btn btn-submit" id="submit-btn" onclick="confirmSubmit()">Submit Exam</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="card nav-panel">
+    <h2>Question Navigator</h2>
+    <div class="legend">
+      <div class="legend-item"><span class="dot ans"></span>Answered</div>
+      <div class="legend-item"><span class="dot skip"></span>Skipped</div>
+      <div class="legend-item"><span class="dot unans"></span>Unvisited</div>
+    </div>
+    <div class="q-grid" id="q-grid"></div>
+    <button class="btn btn-submit" style="width:100%;" onclick="confirmSubmit()">Finish & Grade Exam</button>
+  </aside>
+</main>
+
+<!-- RESULTS SCREEN -->
+<div id="results-screen" class="full-container hidden">
+  <div class="card">
+    <h2 style="color: var(--accent); margin-bottom: 0.5rem;">Examination Debrief & Performance Summary</h2>
+    <p id="finish-reason" style="color: var(--text-muted); font-size: 0.9rem;"></p>
+    <div class="score-banner">
+      <div class="stat-box">
+        <div class="stat-val" id="res-score" style="color: var(--accent);">0%</div>
+        <div class="stat-lbl">Final Score</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="res-correct" style="color: var(--green);">0</div>
+        <div class="stat-lbl">Correct</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="res-incorrect" style="color: var(--red);">0</div>
+        <div class="stat-lbl">Incorrect</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="res-unanswered" style="color: var(--amber);">0</div>
+        <div class="stat-lbl">Unanswered</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="res-time" style="color: var(--text);">00:00</div>
+        <div class="stat-lbl">Time Used</div>
+      </div>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1rem;">
+      <div class="filter-bar" style="margin-bottom:0;">
+        <button class="filter-btn active" onclick="filterResults('all', this)">All Questions (50)</button>
+        <button class="filter-btn" onclick="filterResults('incorrect', this)">Incorrect & Unanswered</button>
+        <button class="filter-btn" onclick="filterResults('correct', this)">Correct Only</button>
+      </div>
+      <button class="btn btn-primary" onclick="location.reload()">Retake with New Shuffled Order</button>
+    </div>
+
+    <div id="review-container"></div>
+  </div>
+</div>
+
+<script>
+const RAW_QUESTIONS = [
+  {
+    topic: "Airport Beacon",
+    q: "A pilot approaching a shoreline aerodrome at night observes a rotating tower beacon emitting alternating white and yellow flashes at 26 flashes per minute. What type of facility does this signature identify?",
+    options: [
+      { text: "A designated water airport intended for seaplane operations", correct: true, exp: "Correct: Alternating white and yellow flashes at 24–30 flashes per minute specifically identify a water airport for seaplanes." },
+      { text: "A military airfield equipped with arrested landing gear", correct: false, exp: "Incorrect: Military airfields use white and green flashes with a distinctive double-peaked white flash between each green flash." },
+      { text: "A rooftop or ground-level heliport open to night traffic", correct: false, exp: "Incorrect: Heliport beacons flash three colors (green, yellow, and white) at a faster rate of 30–45 flashes per minute." },
+      { text: "A civilian land airport experiencing degraded visibility", correct: false, exp: "Incorrect: Civilian land airports emit alternating white and green flashes; degraded visibility triggers daytime operation, not a color change to yellow." }
+    ]
+  },
+  {
+    topic: "Airport Beacon",
+    q: "How does a military airport beacon visually distinguish itself from a standard civilian land airport beacon during night operations?",
+    options: [
+      { text: "It produces two rapid white flashes between every single green flash", correct: true, exp: "Correct: Military beacons add a signature twist of two quick white flashes separated by a single green flash." },
+      { text: "It rotates at double the standard civilian rate of 48 to 60 flashes per minute", correct: false, exp: "Incorrect: Standard airport beacons rotate at 24–30 flashes per minute; 30–45 flashes per minute belongs to heliport beacons, not 48–60." },
+      { text: "It alternates between red, white, and green lenses on a three-sided head", correct: false, exp: "Incorrect: Red is never part of a military airport beacon color sequence." },
+      { text: "It emits a continuous steady green beam interrupted by white strobes", correct: false, exp: "Incorrect: Both civilian and military airport beacons are rotating flashing beacons rather than steady green beams." }
+    ]
+  },
+  {
+    topic: "Airport Beacon",
+    q: "During broad daylight at a towered airport, you notice the rotating airport beacon is actively operating. What meteorological condition does this daytime operation typically signify?",
+    options: [
+      { text: "Ground visibility below 3 miles or a cloud ceiling under 1,000 feet", correct: true, exp: "Correct: Daytime operation of an airport beacon serves as a visual warning that weather is below basic VFR minimums (visibility under 3 miles or ceiling below 1,000 feet)." },
+      { text: "Surface crosswinds exceeding 15 knots across the primary runway", correct: false, exp: "Incorrect: Wind speed of 15 knots or more is indicated by a fully extended windsock, not by activating the rotating beacon during the day." },
+      { text: "Active Land and Hold Short Operations (LAHSO) on intersecting runways", correct: false, exp: "Incorrect: LAHSO is indicated by pulsing white lights across the runway pavement, unrelated to the rotating tower beacon." },
+      { text: "Runway visual range (RVR) dropping below 1,200 feet in dense fog", correct: false, exp: "Incorrect: RVR below 1,200 feet triggers low-visibility stop bar procedures on taxiways, whereas daytime beacon operation corresponds to the 3-mile / 1,000-foot threshold." }
+    ]
+  },
+  {
+    topic: "Airport Beacon",
+    q: "What is the standard flash rate range for a rotating airport beacon marking a land or water airport?",
+    options: [
+      { text: "24 to 30 flashes per minute", correct: true, exp: "Correct: Standard airport beacons flash 24 to 30 times per minute." },
+      { text: "30 to 45 flashes per minute", correct: false, exp: "Incorrect: 30 to 45 flashes per minute is the faster flash rate specifically assigned to heliport beacons." },
+      { text: "6 to 8 flashes per minute", correct: false, exp: "Incorrect: 6 to 8 cycles per minute is the transmission rate of an older Morse-code beacon." },
+      { text: "120 flashes per minute", correct: false, exp: "Incorrect: Twice per second (120 per minute) describes the sequenced flashers ('the rabbit') in an approach lighting system." }
+    ]
+  },
+  {
+    topic: "Code Beacon",
+    q: "Before modern cockpit navigation displays existed, how did an auxiliary code beacon assist a disoriented pilot flying at night?",
+    options: [
+      { text: "It blinked the airport's three- or four-character identifier in Morse code", correct: true, exp: "Correct: Unlike a standard rotating beacon, a code beacon spells out the airport's 3- or 4-character identifier in Morse code so pilots could identify the field visually." },
+      { text: "It projected a directional green beam aligned with the magnetic heading", correct: false, exp: "Incorrect: Code beacons are omnidirectional ('visible from every direction') rather than narrow directional beams." },
+      { text: "It pulsed alternating amber and white flashes encoding field elevation", correct: false, exp: "Incorrect: Code beacons transmit the airport identifier in green (land) or yellow (water), not field elevation in amber and white." },
+      { text: "It flashed an international SOS distress pattern when runways closed", correct: false, exp: "Incorrect: Code beacons continuously transmit the facility's specific station identifier, not an SOS signal." }
+    ]
+  },
+  {
+    topic: "Code Beacon",
+    q: "Which combination of flash rate and color coding accurately characterizes a code beacon located at a land airport?",
+    options: [
+      { text: "Green flashes repeating 6 to 8 times per minute in all directions", correct: true, exp: "Correct: Code beacons repeat the Morse identifier 6 to 8 times per minute omnidirectionally, using green flashes for land airports." },
+      { text: "Yellow flashes repeating 6 to 8 times per minute in all directions", correct: false, exp: "Incorrect: Yellow flashes on a code beacon signify a water airport, whereas green signifies a land airport." },
+      { text: "White and green flashes repeating 24 to 30 times per minute", correct: false, exp: "Incorrect: White and green at 24–30 flashes per minute describes a standard rotating airport beacon, not a code beacon." },
+      { text: "Green flashes repeating 30 to 45 times per minute toward the approach", correct: false, exp: "Incorrect: 30–45 flashes per minute is the heliport beacon rate, and code beacons are visible from every direction." }
+    ]
+  },
+  {
+    topic: "Heliport Lights",
+    q: "Why did modern aviation lighting standards transition heliport pad perimeter lights away from amber to green?",
+    options: [
+      { text: "Amber light interferes with night vision goggles used by rescue and military crews", correct: true, exp: "Correct: Legacy heliport pads used amber perimeter lights, which were replaced by green because amber degrades night vision goggles (NVGs) worn by military and medevac pilots." },
+      { text: "Amber light is visually indistinguishable from taxiway clearance bar lights", correct: false, exp: "Incorrect: While clearance bars are yellow, the documented reason for replacing amber perimeter lights on helipads is NVG compatibility." },
+      { text: "Green LEDs penetrate dense coastal fog more effectively than amber bulbs", correct: false, exp: "Incorrect: Fog penetration was not the reason; NVG interference drove the regulatory shift from amber to green." },
+      { text: "Amber perimeter lights are reserved exclusively for floating oil-rig helidecks", correct: false, exp: "Incorrect: Amber was the older standard across heliports generally before being superseded by green." }
+    ]
+  },
+  {
+    topic: "Heliport Lights",
+    q: "What three colors are emitted by a heliport's rotating beacon, and how fast does it flash?",
+    options: [
+      { text: "Green, yellow, and white at 30 to 45 flashes per minute", correct: true, exp: "Correct: A heliport beacon cycles through green, yellow, and white at 30–45 flashes per minute—faster than a standard airport beacon." },
+      { text: "Green, blue, and white at 24 to 30 flashes per minute", correct: false, exp: "Incorrect: Blue is reserved for taxiway edges and is never part of a heliport beacon, which flashes at 30–45 times per minute." },
+      { text: "Green, red, and white at 30 to 45 flashes per minute", correct: false, exp: "Incorrect: The third color in a heliport beacon is yellow, not red." },
+      { text: "Amber, green, and white at 15 to 20 flashes per minute", correct: false, exp: "Incorrect: Heliport beacons flash faster (30–45 times per minute), not slower, than standard airport beacons." }
+    ]
+  },
+  {
+    topic: "Obstruction Lights",
+    q: "In the United States, what is the general height threshold above which towers, chimneys, cranes, and buildings near airports must be marked or lit?",
+    options: [
+      { text: "Structures taller than 200 feet", correct: true, exp: "Correct: In the US, structures exceeding 200 feet generally require obstruction marking or lighting to prevent collisions." },
+      { text: "Structures taller than 100 feet", correct: false, exp: "Incorrect: 100 feet is the distance past the threshold where touchdown zone lights begin, not the general US obstruction lighting height." },
+      { text: "Structures taller than 300 feet", correct: false, exp: "Incorrect: 300 feet is the spacing interval of Rapid Exit Taxiway Indicator Lights (RETIL), not the obstruction lighting threshold." },
+      { text: "Structures taller than 500 feet", correct: false, exp: "Incorrect: Obstruction lighting requirements begin much lower, generally at 200 feet." }
+    ]
+  },
+  {
+    topic: "Obstruction Lights",
+    q: "How does a classic obstruction lighting and marking system warn pilots of tall structures during daytime versus nighttime?",
+    options: [
+      { text: "Orange-and-white paint or bright flashing white lights by day; steady red lights with flashing red beacons by night", correct: true, exp: "Correct: Classic systems rely on steady red lights paired with flashing red beacons at night, while daytime conspicuity uses orange-and-white paint or high-intensity flashing white lights." },
+      { text: "Flashing red beacons by day; steady amber lights paired with white strobes by night", correct: false, exp: "Incorrect: Red lights are used at night, whereas daytime conspicuity relies on orange-and-white paint or bright flashing white lights." },
+      { text: "Yellow-and-black checkered paint by day; pulsing red and green lights by night", correct: false, exp: "Incorrect: Obstruction paint is orange and white, and green lights are never used on obstructions." },
+      { text: "Steady white lights by day; alternating red and blue strobes by night", correct: false, exp: "Incorrect: Blue is used exclusively on taxiway edges, never on obstruction structures." }
+    ]
+  },
+  {
+    topic: "Lighted Windsock",
+    q: "A pilot on short final observes a standard striped lighted windsock with 3 out of its 5 fabric stripes inflated and horizontal, while the narrow end points due east. What are the wind conditions?",
+    options: [
+      { text: "Wind blowing from the west at approximately 9 knots", correct: true, exp: "Correct: A windsock points away from the wind (pointing east means wind is from the west), and on a striped sock each filled stripe represents roughly 3 knots (3 × 3 = 9 knots)." },
+      { text: "Wind blowing from the east at approximately 9 knots", correct: false, exp: "Incorrect: Unlike a weathervane arrow, a windsock cone points away from the wind; pointing east indicates a westerly wind." },
+      { text: "Wind blowing from the west at approximately 15 knots", correct: false, exp: "Incorrect: 15 knots or more is indicated only when all 5 stripes fill out and the entire cone stands straight out." },
+      { text: "Wind blowing from the east at approximately 6 knots", correct: false, exp: "Incorrect: Both the wind direction (east vs. west) and speed calculation (2 stripes vs. 3 stripes) are incorrect." }
+    ]
+  },
+  {
+    topic: "Lighted Windsock",
+    q: "At what minimum wind velocity does a standard striped windsock extend completely horizontal from base to tip?",
+    options: [
+      { text: "15 knots or more", correct: true, exp: "Correct: With each of the 5 stripes representing roughly 3 knots, the entire cone stands straight out when the wind reaches 15 knots or more." },
+      { text: "10 knots or more", correct: false, exp: "Incorrect: At 10 knots, slightly more than 3 stripes would be filled, leaving the tip drooping." },
+      { text: "20 knots or more", correct: false, exp: "Incorrect: Full horizontal extension occurs at 15 knots rather than 20 knots." },
+      { text: "25 knots or more", correct: false, exp: "Incorrect: A standard striped windsock is calibrated to reach full extension at 15 knots." }
+    ]
+  },
+  {
+    topic: "Approach Lights",
+    q: "How far out into the approach terrain can an Approach Lighting System (ALS) extend prior to the runway threshold on a precision instrument runway?",
+    options: [
+      { text: "Up to 3,000 feet", correct: true, exp: "Correct: On precision instrument runways, approach lighting systems extend up to 3,000 feet before the runway threshold to bridge instrument and visual flight." },
+      { text: "Up to 1,200 feet", correct: false, exp: "Incorrect: 1,200 feet is the runway visual range threshold associated with stop bar operations, not the length of a precision ALS." },
+      { text: "Up to 2,000 feet", correct: false, exp: "Incorrect: 2,000 feet is the length of the yellow caution zone on instrument runway edge lights, whereas precision ALS extends up to 3,000 feet." },
+      { text: "Up to 5,000 feet", correct: false, exp: "Incorrect: Precision approach lighting systems extend up to 3,000 feet, not 5,000 feet." }
+    ]
+  },
+  {
+    topic: "Approach Lights",
+    q: "What visual phenomenon do pilots refer to as 'the rabbit' during an instrument approach in low ceilings?",
+    options: [
+      { text: "A chain of sequenced strobes firing twice per second, creating a ball of light racing toward the runway", correct: true, exp: "Correct: Sequenced flashing lights fire in rapid succession twice every second, creating the illusion of a ball of light racing toward the runway threshold." },
+      { text: "A pair of synchronized white strobes flanking the runway corners that pulse once per second", correct: false, exp: "Incorrect: Synchronized white strobes on either side of the runway start are Runway End Identifier Lights (REIL), not 'the rabbit.'" },
+      { text: "A single pulsing tri-color approach lamp that rapidly cycles between amber, green, and red", correct: false, exp: "Incorrect: A single pulsing lamp is a rare alternative glide-path indicator, not the sequenced approach strobe system." },
+      { text: "Alternating red and white centerline lights that appear to accelerate during rollout", correct: false, exp: "Incorrect: Alternating red and white centerline lights are steady pavement fixtures marking the remaining 3,000 to 1,000 feet of runway." }
+    ]
+  },
+  {
+    topic: "REIL",
+    q: "Where are Runway End Identifier Lights (REIL) positioned, and what is their primary operational purpose?",
+    options: [
+      { text: "One synchronized white strobe on each side of the landing threshold to make the runway start unmistakable against surrounding lights", correct: true, exp: "Correct: REIL consists of two white strobes—one on each side of the runway's landing end—flashing in unison to distinguish dark pavement from surrounding city lights, highways, or haze." },
+      { text: "A row of four red-and-white fixtures on the left side of the touchdown zone to verify a 3-degree glide path", correct: false, exp: "Incorrect: A row of four red-and-white lights beside the runway is a Precision Approach Path Indicator (PAPI), not REIL." },
+      { text: "Six yellow fixtures embedded in pairs beside the centerline to count down to a high-speed turnoff", correct: false, exp: "Incorrect: Six yellow countdown lights belong to Rapid Exit Taxiway Indicator Lights (RETIL)." },
+      { text: "A continuous bar of bidirectional green and red lights spanning the full width of the threshold", correct: false, exp: "Incorrect: The full-width green/red bar comprises the runway threshold lights rather than REIL strobes." }
+    ]
+  },
+  {
+    topic: "PAPI",
+    q: "A pilot flying a visual approach with a four-light Precision Approach Path Indicator (PAPI) sees three white lights and one red light. What does this indication mean?",
+    options: [
+      { text: "The aircraft is slightly above the standard 3-degree glide path", correct: true, exp: "Correct: Two white and two red indicates on glide path (normally 3°); three or four white lights indicate the aircraft is too high." },
+      { text: "The aircraft is slightly below the standard 3-degree glide path", correct: false, exp: "Incorrect: Being below glide path shows three or four red lights ('red over red, you're dead')." },
+      { text: "The aircraft is precisely centered on a 3-degree descent profile", correct: false, exp: "Incorrect: Being on the 3-degree glide path displays an even split of two white and two red lights." },
+      { text: "The aircraft is aligned with a taxiway rather than the active runway", correct: false, exp: "Incorrect: PAPI displays vertical glide-path deviation, not lateral runway-versus-taxiway alignment." }
+    ]
+  },
+  {
+    topic: "PAPI",
+    q: "In a standard PAPI installation, how many distinct color combinations can a pilot observe from the four-light array, and which one signifies an on-slope descent?",
+    options: [
+      { text: "Five possible indications, with two white and two red signifying on glide path", correct: true, exp: "Correct: Four lights yield five possible combinations (4 white, 3 white/1 red, 2 white/2 red, 1 white/3 red, 4 red), with 2 white and 2 red indicating on glide path." },
+      { text: "Four possible indications, with three white and one red signifying on glide path", correct: false, exp: "Incorrect: Because all-white and all-red are both valid states, there are five total combinations, and 2 white / 2 red is on slope." },
+      { text: "Six possible indications, with two green and two white signifying on glide path", correct: false, exp: "Incorrect: Standard PAPI fixtures emit only red and white light, not green." },
+      { text: "Three possible indications, with alternating flashing red and white signifying on glide path", correct: false, exp: "Incorrect: Standard PAPI lights are steady directional beams (white above, red below), not flashing lights." }
+    ]
+  },
+  {
+    topic: "PAPI",
+    q: "Besides PAPI and its older cousin VASI, which of the following rarer glide-path aids is occasionally found at small airfields?",
+    options: [
+      { text: "A single lamp displaying red, green, or amber, or unlit alignment boards", correct: true, exp: "Correct: Rarer small-field alternatives include a tri-color single lamp (red, green, amber), a single pulsing light, or painted alignment boards." },
+      { text: "A pair of blue laser beams intersecting 500 feet above the threshold", correct: false, exp: "Incorrect: Blue laser beams are not an airfield glide-path indicator system." },
+      { text: "A row of three yellow in-pavement lights embedded 300 feet prior to the aim point", correct: false, exp: "Incorrect: Three yellow in-pavement lights describe taxiway clearance bars or RETIL segments, not glide-path indicators." },
+      { text: "Two pulsing white bars flanking the runway centerline 100 feet past the threshold", correct: false, exp: "Incorrect: White bars 100 feet past the threshold are touchdown zone lights." }
+    ]
+  },
+  {
+    topic: "Threshold Lights",
+    q: "How does a single row of runway threshold lights simultaneously convey opposite instructions to landing and departing aircraft?",
+    options: [
+      { text: "Each fixture has bidirectional lenses showing green toward approaching traffic and red toward departing traffic", correct: true, exp: "Correct: Threshold fixtures shine green toward the approach side to mark the start of the landing surface and red toward the runway side to mark the end of the takeoff roll." },
+      { text: "The control tower switches the entire bar from green to red whenever a takeoff clearance is issued", correct: false, exp: "Incorrect: The lights do not mechanically or electronically switch colors; they are permanently dual-colored depending on viewing direction." },
+      { text: "Top-mounted bulbs shine green above 3 degrees while bottom-mounted bulbs shine red below 3 degrees", correct: false, exp: "Incorrect: Vertical angle color splitting describes PAPI/VASI glide-path units, whereas threshold lights split color horizontally by direction." },
+      { text: "The outer fixtures glow green for landing traffic while the inner fixtures glow red for departing traffic", correct: false, exp: "Incorrect: Every fixture in the threshold bar displays both colors simultaneously in opposite directions." }
+    ]
+  },
+  {
+    topic: "Runway Edge Lights",
+    q: "At an uncontrolled (non-towered) airport equipped with pilot-controlled lighting, what exact radio action turns on the runway edge lights from the air?",
+    options: [
+      { text: "Clicking the radio microphone push-to-talk switch seven times within 5 seconds", correct: true, exp: "Correct: Pilots activate pilot-controlled airfield lighting from the cockpit by keying the microphone seven times within 5 seconds." },
+      { text: "Clicking the radio microphone push-to-talk switch three times within 10 seconds", correct: false, exp: "Incorrect: Seven clicks within 5 seconds is the specific actuation sequence described for switching on the runway lights." },
+      { text: "Holding the radio microphone keyed continuously for 5 seconds on the tower frequency", correct: false, exp: "Incorrect: Holding the mic open blocks the frequency and does not trigger the lighting relay; rapid clicks (7 in 5 seconds) are required." },
+      { text: "Transmitting two 2-second carrier bursts separated by a 3-second pause", correct: false, exp: "Incorrect: Pilot-controlled lighting relies on counting discrete mic clicks (7 within 5 seconds), not timed carrier bursts." }
+    ]
+  },
+  {
+    topic: "Runway Edge Lights",
+    q: "On an instrument runway that is 3,200 feet long, over what distance at the departure end do the white runway edge lights transition to yellow?",
+    options: [
+      { text: "The final 1,600 feet (the last half of the runway)", correct: true, exp: "Correct: Instrument runway edge lights turn yellow for the final 2,000 feet or the last half of the runway, whichever is shorter—for a 3,200-foot runway, the last half (1,600 feet) is yellow." },
+      { text: "The final 2,000 feet regardless of total runway length", correct: false, exp: "Incorrect: The rule specifies the last 2,000 feet OR the last half on a shorter runway; on a 3,200-foot runway, half is 1,600 feet." },
+      { text: "The final 1,000 feet, matching the solid red centerline zone", correct: false, exp: "Incorrect: 1,000 feet is the solid red segment of runway centerline lights, whereas edge lights use 2,000 feet or half the runway." },
+      { text: "The final 3,000 feet, matching the touchdown zone length", correct: false, exp: "Incorrect: 3,000 feet corresponds to touchdown zone lights and the start of alternating red/white centerline lights, not edge lights." }
+    ]
+  },
+  {
+    topic: "Runway Edge Lights",
+    q: "What does the yellow color transition along the final section of instrument runway edge lights warn a landing pilot about?",
+    options: [
+      { text: "A caution zone indicating that usable runway pavement is running out", correct: true, exp: "Correct: The yellow edge lights form a caution zone alerting the landing pilot that the runway is nearing its end." },
+      { text: "An intersecting taxiway where a rapid high-speed exit is available", correct: false, exp: "Incorrect: High-speed exits are marked by in-pavement RETIL lights beside the centerline, not yellow edge lights." },
+      { text: "An active Land and Hold Short (LAHSO) restriction ahead", correct: false, exp: "Incorrect: LAHSO is marked by a transverse row of pulsing white lights across the runway." },
+      { text: "A displaced threshold section unusable for landing rollout", correct: false, exp: "Incorrect: Yellow runway edge lights mark the caution zone at the rollout end of an instrument runway." }
+    ]
+  },
+  {
+    topic: "Touchdown Zone Lights",
+    q: "Where do Touchdown Zone Lights (TDZL) begin, and how far down the runway do they extend?",
+    options: [
+      { text: "They start 100 feet past the threshold and extend for 3,000 feet or to the runway midpoint, whichever comes first", correct: true, exp: "Correct: TDZL consists of two rows of short white bars straddling the centerline starting 100 feet past the threshold and running 3,000 feet or to the midpoint, whichever is shorter." },
+      { text: "They start directly at the threshold bar and extend for 2,000 feet on all runways", correct: false, exp: "Incorrect: TDZL begins 100 feet past the threshold and runs up to 3,000 feet (or midpoint), not 2,000 feet." },
+      { text: "They start 300 feet past the threshold and extend to the final 1,000 feet of the runway", correct: false, exp: "Incorrect: 300 feet is the spacing of RETIL fixtures, and TDZL stops at 3,000 feet or the midpoint." },
+      { text: "They start 50 feet past the threshold and run the entire length of the runway", correct: false, exp: "Incorrect: 50 feet is the longitudinal spacing of runway centerline lights, whereas TDZL only covers the landing touchdown zone." }
+    ]
+  },
+  {
+    topic: "Touchdown Zone Lights",
+    q: "During a landing in dense fog where forward visibility is limited to a few hundred feet, what critical perceptual cues do Touchdown Zone Lights provide?",
+    options: [
+      { text: "A sense of height above the pavement and closure speed as the paired white bars rush past underneath", correct: true, exp: "Correct: In thick fog with minimal forward visual reference, the twin rows of white light bars passing beneath the aircraft give vital height and speed perception." },
+      { text: "Precise angular glide-slope guidance equivalent to a 3-degree PAPI", correct: false, exp: "Incorrect: TDZL provides planar height and speed cues on the runway surface rather than vertical glide-slope angles." },
+      { text: "A color-coded countdown of remaining stopping distance in 1,000-foot increments", correct: false, exp: "Incorrect: TDZL fixtures are uniformly white; color-coded distance remaining is provided by runway centerline lights." },
+      { text: "Lateral steering guidance toward the nearest high-speed taxiway turnoff", correct: false, exp: "Incorrect: TDZL frames the touchdown target zone parallel to the centerline and does not point toward turnoffs." }
+    ]
+  },
+  {
+    topic: "Runway Centerline Lights",
+    q: "What is the longitudinal spacing between consecutive Runway Centerline Lights set into the pavement?",
+    options: [
+      { text: "Every 50 feet", correct: true, exp: "Correct: Runway centerline lights are flush-mounted in the pavement at 50-foot intervals down the middle of the runway." },
+      { text: "Every 100 feet", correct: false, exp: "Incorrect: 100 feet is the distance past the threshold where touchdown zone lights begin, whereas centerline lights are spaced every 50 feet." },
+      { text: "Every 200 feet", correct: false, exp: "Incorrect: Runway centerline lights are spaced much closer together at 50-foot intervals." },
+      { text: "Every 300 feet", correct: false, exp: "Incorrect: 300 feet is the spacing between Rapid Exit Taxiway Indicator Light groups, not centerline lights." }
+    ]
+  },
+  {
+    topic: "Runway Centerline Lights",
+    q: "A pilot decelerating down a fog-shrouded runway notices the centerline lights beneath the nose wheel have changed from steady white to alternating red and white. How much runway remains ahead?",
+    options: [
+      { text: "Between 3,000 feet and 1,000 feet remaining", correct: true, exp: "Correct: Runway centerline lights are white until 3,000 feet remain, alternate red and white from 3,000 feet down to 1,000 feet, and turn solid red for the final 1,000 feet." },
+      { text: "Less than 1,000 feet remaining", correct: false, exp: "Incorrect: In the final 1,000 feet, every centerline light is solid red—not alternating red and white." },
+      { text: "Between 2,000 feet and 500 feet remaining", correct: false, exp: "Incorrect: 2,000 feet is where instrument runway edge lights turn yellow; centerline lights begin alternating at 3,000 feet and turn solid red at 1,000 feet." },
+      { text: "Exactly 5,000 feet remaining to the departure threshold", correct: false, exp: "Incorrect: At 5,000 feet remaining, centerline lights are still purely white." }
+    ]
+  },
+  {
+    topic: "Runway Centerline Lights",
+    q: "In the final 1,000 feet of a runway equipped with centerline lighting, what color pattern is displayed down the center of the pavement?",
+    options: [
+      { text: "Every single centerline light is solid red", correct: true, exp: "Correct: For the final 1,000 feet of runway, all centerline lights are solid red to warn of imminent runway end." },
+      { text: "Every single centerline light is solid yellow", correct: false, exp: "Incorrect: Yellow is used on the final 2,000 feet of runway edge lights, whereas centerline lights turn solid red in the final 1,000 feet." },
+      { text: "Alternating red and yellow lights", correct: false, exp: "Incorrect: Centerline lights alternate red and white (from 3,000 to 1,000 feet) and then become solid red (final 1,000 feet)." },
+      { text: "Flashing red lights pulsed twice per second", correct: false, exp: "Incorrect: Runway centerline lights are steady-burning fixtures, not flashing strobes." }
+    ]
+  },
+  {
+    topic: "RETIL",
+    q: "What is the exact physical configuration and spacing of Rapid Exit Taxiway Indicator Lights (RETIL)?",
+    options: [
+      { text: "Six yellow lights arranged in a 3-2-1 countdown pattern beside the centerline spaced about 300 feet apart", correct: true, exp: "Correct: RETIL uses six yellow in-pavement lights arranged in rows of 3, then 2, then 1 spaced roughly 300 feet apart, with the final single light 300 feet before the angled turnoff." },
+      { text: "Three green lights arranged in a 1-2-3 fanning pattern leading directly into the taxiway throat", correct: false, exp: "Incorrect: RETIL lights are yellow (not green) and count down 3-2-1 parallel to the runway centerline." },
+      { text: "Four pulsing white lights spanning the runway 500 feet prior to an angled turnoff", correct: false, exp: "Incorrect: Pulsing white lights across a runway are Land and Hold Short Lights (LAHSO), not RETIL." },
+      { text: "Six alternating red and yellow lights placed along the outer runway edge at 150-foot intervals", correct: false, exp: "Incorrect: RETIL lights are all yellow, set beside the centerline, and spaced 300 feet apart." }
+    ]
+  },
+  {
+    topic: "RETIL",
+    q: "Where are Rapid Exit Taxiway Indicator Lights (RETIL) primarily used, and what operational advantage do they provide?",
+    options: [
+      { text: "Used primarily outside the United States under international rules to let pilots exit at higher speeds without over-braking", correct: true, exp: "Correct: RETIL is standard at many international airports outside the US and gives pilots a 3-2-1 distance countdown to an angled high-speed taxiway so they can exit safely without slowing to a crawl." },
+      { text: "Used exclusively at US military airfields to guide fighter aircraft into arresting-cable zones", correct: false, exp: "Incorrect: RETIL is not part of the standard American lighting system and is designed for high-speed civil runway exits, not arresting cables." },
+      { text: "Used at all US Part 139 airports to prevent runway incursions during low-visibility taxiing", correct: false, exp: "Incorrect: RETIL is explicitly not part of the American system and is used during landing rollout rather than taxiing." },
+      { text: "Used on water airports to mark high-speed seaplane step-taxi channels", correct: false, exp: "Incorrect: RETIL consists of in-pavement lights on land runways with angled high-speed exits." }
+    ]
+  },
+  {
+    topic: "Land and Hold Short Lights",
+    q: "What do Land and Hold Short Lights look like, and when are they illuminated?",
+    options: [
+      { text: "A row of pulsing white lights across a runway, illuminated only when LAHSO procedures are actively in effect", correct: true, exp: "Correct: LAHSO lights form a row of pulsing white lights across the runway prior to an intersecting runway and remain dark whenever the procedure is not active." },
+      { text: "A row of steady red lights across a runway, illuminated continuously 24 hours a day", correct: false, exp: "Incorrect: Steady/controlled red bars across pavement are taxiway stop bars; LAHSO lights are pulsing white lights on a runway and are off when inactive." },
+      { text: "A pair of flashing yellow wigwag fixtures on posts beside the runway threshold", correct: false, exp: "Incorrect: Flashing yellow wigwag lights on posts are Runway Guard Lights located on taxiways." },
+      { text: "Alternating green and yellow centerline lights spanning an intersecting runway", correct: false, exp: "Incorrect: Alternating green and yellow lights belong to taxiway centerlines inside the runway safety area." }
+    ]
+  },
+  {
+    topic: "Land and Hold Short Lights",
+    q: "Why does air traffic control utilize Land and Hold Short Operations (LAHSO) marked by pulsing white runway lights?",
+    options: [
+      { text: "To allow a landing aircraft to use one runway while an intersecting runway remains simultaneously active for other traffic", correct: true, exp: "Correct: LAHSO clears a pilot to land on the condition that the aircraft stops before the crossing point, keeping the intersecting runway open for operations." },
+      { text: "To warn landing pilots that the departure end of the runway is closed for overnight maintenance", correct: false, exp: "Incorrect: Closed runways are marked by lighted/unlighted X symbols, not pulsing white LAHSO bars." },
+      { text: "To indicate that braking action is poor and maximum reverse thrust must be applied immediately", correct: false, exp: "Incorrect: LAHSO lights define a mandatory hold-short boundary before an intersection rather than braking friction conditions." },
+      { text: "To designate the exact touchdown point for short-field STOL aircraft", correct: false, exp: "Incorrect: LAHSO lights mark a stopping boundary past touchdown, not an aiming point." }
+    ]
+  },
+  {
+    topic: "Taxiway Edge Lights",
+    q: "What fundamental color rule separates runway edges from taxiway edges across airfields, and what near-catastrophe underscored its importance in July 2017?",
+    options: [
+      { text: "White marks runways while blue marks taxiways; in July 2017 an Air Canada jet lined up with a taxiway in San Francisco and descended to 59 feet above four waiting airliners", correct: true, exp: "Correct: Blue is never used on runways (white = land, blue = drive). In July 2017 at SFO, Air Canada Flight 759 mistakenly lined up on a blue-lit taxiway occupied by four jets, descending to 59 feet before going around." },
+      { text: "Green marks runways while blue marks taxiways; in July 2017 a Boeing 747 landed on a taxiway in Los Angeles", correct: false, exp: "Incorrect: Runway edges are white (not green), and the famous July 2017 incident involved an Air Canada jet at San Francisco dropping to 59 feet." },
+      { text: "White marks runways while amber marks taxiways; in July 2017 two airliners collided in dense fog at Tenerife", correct: false, exp: "Incorrect: Taxiway edges are blue (not amber), and the Tenerife disaster occurred in 1977, not July 2017." },
+      { text: "Blue marks runways while green marks taxiways; in July 2017 an aircraft overran the runway in Chicago", correct: false, exp: "Incorrect: This reverses the rule—white means a place to land, whereas blue means a place to drive." }
+    ]
+  },
+  {
+    topic: "Taxiway Centerline Lights",
+    q: "When an aircraft exits a runway onto a high-speed or standard taxiway equipped with centerline lighting, what color pattern do the taxiway centerline lights display initially?",
+    options: [
+      { text: "Alternating green and yellow lights from the runway centerline until just past the runway holding position", correct: true, exp: "Correct: Lead-off taxiway centerline lights alternate green and yellow from the runway centerline until just beyond the holding position to warn pilots they are still inside the protected runway environment." },
+      { text: "Solid yellow lights until the aircraft contacts ground control, then switching to solid green", correct: false, exp: "Incorrect: The lights do not switch dynamically on radio contact; they are fixed alternating green and yellow fixtures within the runway safety area." },
+      { text: "Alternating blue and green lights until the aircraft clears the ILS critical area", correct: false, exp: "Incorrect: Blue is used for taxiway edge lights, while lead-off centerline lights alternate green and yellow." },
+      { text: "Solid green lights throughout the turn, followed by three flashing yellow lights at the hold line", correct: false, exp: "Incorrect: Centerline lights are not solid green inside the runway environment; they alternate green and yellow until clear of the holding position." }
+    ]
+  },
+  {
+    topic: "Taxiway Centerline Lights",
+    q: "What operational status does a pilot immediately know once the alternating green-and-yellow taxiway centerline lights transition to pure steady green?",
+    options: [
+      { text: "The aircraft has completely cleared the protected runway area and is no longer an obstacle to runway traffic", correct: true, exp: "Correct: As long as yellow is mixed in, the aircraft remains inside the runway area where it could obstruct operations; pure green means the aircraft is clear." },
+      { text: "The aircraft is cleared to cross the next intersecting active runway without stopping", correct: false, exp: "Incorrect: Pure green means the aircraft has exited the prior runway area; it never grants clearance to cross another active runway." },
+      { text: "The aircraft has entered a low-visibility stop bar zone where voice clearances are suspended", correct: false, exp: "Incorrect: Stop bar zones are guarded by transverse red lights, not steady green centerline lights." },
+      { text: "The taxiway ahead is a high-speed exit capable of supporting 60-knot turnoffs", correct: false, exp: "Incorrect: All standard lighted taxiway centerlines outside runway safety zones are steady green regardless of design speed." }
+    ]
+  },
+  {
+    topic: "Clearance Bar Lights",
+    q: "Describe the physical appearance and behavior of Taxiway Clearance Bar Lights.",
+    options: [
+      { text: "Three steady-burning yellow lights set in a short row flush in the taxiway pavement that never flash", correct: true, exp: "Correct: Clearance bar lights consist of three yellow in-pavement lights arranged in a short transverse row at taxiway holding positions or intersections; they burn steadily and never flash." },
+      { text: "Two elevated yellow lights mounted on posts on either side of the taxiway that flash alternately", correct: false, exp: "Incorrect: Elevated alternately flashing yellow lights on posts are Runway Guard Lights ('wigwags'), whereas clearance bars are three steady in-pavement yellow lights." },
+      { text: "A full-width row of red lights across the taxiway flanked by elevated red post lights", correct: false, exp: "Incorrect: A full-width row of red lights with red post lights describes Stop Bar Lights, not Clearance Bar Lights." },
+      { text: "Three pulsing white lights embedded longitudinally along the taxiway centerline", correct: false, exp: "Incorrect: Clearance bars are yellow, transverse (across the pavement), and steady-burning." }
+    ]
+  },
+  {
+    topic: "Clearance Bar Lights",
+    q: "Where are Clearance Bar Lights installed, and how does their operational purpose differ from Runway Guard Lights?",
+    options: [
+      { text: "Clearance bars mark a place to stop and wait (such as taxiway intersections), whereas runway guard lights mark a place to look because a runway lies directly ahead", correct: true, exp: "Correct: Clearance bars mark holding positions or taxiway-to-taxiway crossings where an aircraft may need to wait, while Runway Guard Lights warn that a runway—the most dangerous surface on an airfield—is directly ahead." },
+      { text: "Clearance bars prohibit crossing an active runway in fog, whereas runway guard lights grant automated takeoff clearance", correct: false, exp: "Incorrect: Prohibiting runway entry in fog is the job of red Stop Bar Lights, and no yellow light ever grants takeoff clearance." },
+      { text: "Clearance bars are installed only on runways, whereas runway guard lights are installed only on terminal aprons", correct: false, exp: "Incorrect: Both systems are installed on taxiways; clearance bars mark taxiway holding points and guard lights mark runway-taxiway intersections." },
+      { text: "Clearance bars flash rapidly during emergencies, whereas runway guard lights remain off unless RVR drops below 1,200 feet", correct: false, exp: "Incorrect: Clearance bars never flash, and Runway Guard Lights operate in all weather at many airports." }
+    ]
+  },
+  {
+    topic: "Runway Guard Lights",
+    q: "Why do pilots informally refer to Runway Guard Lights as 'wigwags,' and what two physical forms can they take?",
+    options: [
+      { text: "Because elevated units consist of a pair of alternately flashing yellow lights on posts flanking the taxiway, though they can also be a row of yellow lights set across the pavement", correct: true, exp: "Correct: Elevated Runway Guard Lights alternate their yellow flashes back and forth like railroad 'wigwags' on posts on both sides of the taxiway; an alternative configuration uses an in-pavement row of yellow lights across the taxiway." },
+      { text: "Because they swing mechanically back and forth across the taxiway centerline when an aircraft approaches too fast", correct: false, exp: "Incorrect: 'Wigwags' refers to the alternating left-right flashing pattern of the lights, not physical mechanical movement." },
+      { text: "Because they alternate between red and blue flashes on elevated posts at the runway threshold", correct: false, exp: "Incorrect: Runway Guard Lights are yellow (not red and blue) and are placed where a taxiway meets a runway." },
+      { text: "Because they flash in a 3-2-1 wave pattern down the taxiway centerline toward the apron", correct: false, exp: "Incorrect: A 3-2-1 countdown pattern describes RETIL on a runway, not Runway Guard Lights." }
+    ]
+  },
+  {
+    topic: "Runway Guard Lights",
+    q: "If a taxiing pilot approaches illuminated yellow Runway Guard Lights at a taxiway-runway intersection, what do those lights strictly signify?",
+    options: [
+      { text: "A runway is directly ahead, signaling a critical point to look and verify clearance rather than an absolute stop command by themselves", correct: true, exp: "Correct: Runway Guard Lights do not strictly mean 'stop' on their own—they alert pilots that a runway is directly ahead ('a place to look') so crews don't wander onto an active runway by mistake." },
+      { text: "An absolute stop signal that cannot be crossed even if air traffic control issues a verbal clearance", correct: false, exp: "Incorrect: The absolute rule where the light outranks ATC's voice applies to red Stop Bar Lights, not yellow Runway Guard Lights." },
+      { text: "Automated surveillance has detected a landing aircraft on final, locking the intersection electronically", correct: false, exp: "Incorrect: Automated surveillance-driven red lights are Runway Status Lights (RWSL), whereas Runway Guard Lights are yellow cautionary lights often run continuously in all weather." },
+      { text: "The runway ahead is closed and has been temporarily converted into a parallel taxiway", correct: false, exp: "Incorrect: Runway Guard Lights warn of an active runway boundary ahead, not a closed runway." }
+    ]
+  },
+  {
+    topic: "Runway Status Lights",
+    q: "How are Runway Status Lights (RWSL) controlled, and what color do they illuminate when a conflict is detected?",
+    options: [
+      { text: "A computer automatically switches on red in-pavement lights using airfield surveillance data tracking every aircraft and vehicle", correct: true, exp: "Correct: RWSL operates autonomously without human controller input—surveillance radar/sensors track surface and approaching traffic, and a computer illuminates red pavement lights the instant a runway becomes unsafe." },
+      { text: "The tower local controller manually toggles red and yellow switches for each individual taxiway intersection", correct: false, exp: "Incorrect: Unlike stop bars controlled by ATC, Runway Status Lights switch on automatically by computer via airfield surveillance systems." },
+      { text: "Aircraft transponders directly trigger flashing amber lights via short-range radio beacons", correct: false, exp: "Incorrect: RWSL relies on central airfield surveillance systems feeding a computer that illuminates steady red lights." },
+      { text: "Weight-on-wheels sensors embedded in the runway threshold turn on blue lights when an aircraft touches down", correct: false, exp: "Incorrect: RWSL tracks both airborne and ground targets via surveillance sensors and uses red in-pavement lights." }
+    ]
+  },
+  {
+    topic: "Runway Status Lights",
+    q: "What are the two specific subsystems of Runway Status Lights (RWSL) and where is each located?",
+    options: [
+      { text: "Runway Entrance Lights (glowing red on taxiways) and Takeoff Hold Lights (glowing red on the runway in front of a departing aircraft)", correct: true, exp: "Correct: RWSL comprises Runway Entrance Lights on intersecting taxiways (when traffic is landing or speeding down the runway) and Takeoff Hold Lights in front of a departing plane (when traffic/vehicles are on the runway ahead)." },
+      { text: "Threshold Guard Lights (glowing amber at the approach end) and Rollout Hold Lights (glowing red at high-speed exits)", correct: false, exp: "Incorrect: The two RWSL components are Runway Entrance Lights and Takeoff Hold Lights, both of which glow red." },
+      { text: "Clearance Bar Lights (glowing yellow on taxiways) and Stop Bar Lights (glowing red at hold lines)", correct: false, exp: "Incorrect: Clearance bars and stop bars are separate airfield lighting systems, not the two sub-components of RWSL." },
+      { text: "Approach Status Lights (glowing red 3,000 feet out) and Departure Status Lights (glowing green at rotation)", correct: false, exp: "Incorrect: RWSL is an in-pavement runway incursion prevention system consisting of Runway Entrance Lights and Takeoff Hold Lights." }
+    ]
+  },
+  {
+    topic: "Runway Status Lights",
+    q: "Which historic aviation tragedy directly illustrates the exact hazard that Takeoff Hold Lights (part of RWSL) are engineered to prevent?",
+    options: [
+      { text: "The 1977 Tenerife disaster, where an aircraft began its takeoff roll in dense fog while another airliner was still on the runway, killing 583 people", correct: true, exp: "Correct: Takeoff Hold Lights glow red in front of a plane lined up for departure whenever an aircraft or vehicle occupies the runway ahead—the exact scenario of the 1977 Tenerife collision that claimed 583 lives." },
+      { text: "The 2017 San Francisco incident, where an arriving airliner nearly landed on a parallel taxiway occupied by four jets", correct: false, exp: "Incorrect: The 2017 SFO incident highlights the distinction between white runway lights and blue taxiway edge lights, whereas Tenerife 1977 exemplifies the Takeoff Hold Light scenario." },
+      { text: "A 1994 Chicago collision caused by a pilot misreading a Morse-code beacon in freezing rain", correct: false, exp: "Incorrect: The video specifically cites the 1977 Tenerife disaster (583 fatalities) as the exact scenario behind Takeoff Hold Lights." },
+      { text: "A 2005 Los Angeles runway overrun caused by missing yellow caution-zone runway edge lights", correct: false, exp: "Incorrect: Takeoff Hold Lights prevent departing into an occupied runway in front of the aircraft, directly addressing the 1977 Tenerife scenario." }
+    ]
+  },
+  {
+    topic: "Runway Status Lights",
+    q: "At roughly how many US airports are Runway Status Lights currently installed, and what must a pilot do when illuminated red RWSL fixtures extinguish?",
+    options: [
+      { text: "They operate at 20 US airports, and when they go dark, pilots still must wait for an explicit air traffic control clearance before proceeding", correct: true, exp: "Correct: RWSL runs at 20 US airports, and extinguishment of the red lights merely removes an automated conflict warning—it is never a clearance to enter or take off without ATC authorization." },
+      { text: "They operate at 20 US airports, and their extinguishment serves as an automated clearance to enter the runway immediately", correct: false, exp: "Incorrect: When RWSL lights go dark, that is still not permission to go; ATC clearance is always required." },
+      { text: "They operate at all 500+ US towered airports, and pilots may proceed 5 seconds after the lights turn off", correct: false, exp: "Incorrect: RWSL is installed at 20 major US airports, and extinguishment never authorizes movement without ATC clearance." },
+      { text: "They operate at 20 US airports, and pilots must flash their landing lights twice to confirm the lights went dark", correct: false, exp: "Incorrect: No landing-light flashing protocol exists; pilots simply await standard ATC clearance." }
+    ]
+  },
+  {
+    topic: "Stop Bar Lights",
+    q: "Under what specific meteorological condition are red Stop Bar Lights utilized at the edge of a runway, and what happens when the controller clears the aircraft?",
+    options: [
+      { text: "Used when runway visibility is below 1,200 feet; upon clearance, the controller switches off the red stop bar and illuminates a green lead-on light path toward the runway", correct: true, exp: "Correct: Stop bars are used in the worst visibility (under 1,200 feet RVR); when ATC clears the aircraft, the red stop bar turns off and a path of taxiway centerline lights turns on leading onto the runway." },
+      { text: "Used whenever visibility drops below 3 miles; upon clearance, the red stop bar turns flashing yellow to permit crossing", correct: false, exp: "Incorrect: Stop bars are used when visibility is under 1,200 feet (not 3 miles), and they switch off completely while lead-on centerline lights illuminate rather than turning yellow." },
+      { text: "Used exclusively at night; upon clearance, the elevated red post lights lower into the pavement mechanically", correct: false, exp: "Incorrect: Stop bars are governed by low visibility (<1,200 feet), and the lights switch off electrically rather than retracting mechanically." },
+      { text: "Used during high crosswinds; upon clearance, the pilot overrides the stop bar by keying the microphone seven times", correct: false, exp: "Incorrect: Pilots cannot override a stop bar with radio clicks; only ATC can switch off the stop bar." }
+    ]
+  },
+  {
+    topic: "Stop Bar Lights",
+    q: "What is the absolute operational rule regarding an illuminated red Stop Bar across a taxiway if air traffic control verbally instructs a pilot to cross onto the runway?",
+    options: [
+      { text: "The pilot must never cross an illuminated red stop bar—the light strictly outranks the controller's voice", correct: true, exp: "Correct: The rule is absolute: a pilot must never cross a lit red stop bar even if ATC verbally says to go; the pilot must hold position and query ATC until the red lights are turned off." },
+      { text: "The verbal instruction from air traffic control always outranks fixed airfield lighting, so the pilot should cross immediately", correct: false, exp: "Incorrect: Stop bars are the one major exception where the physical red light outranks a spoken ATC clearance to prevent catastrophic low-visibility runway incursions." },
+      { text: "The pilot may cross at walking speed if weather radar confirms no traffic on final approach", correct: false, exp: "Incorrect: In <1,200-foot visibility, a pilot cannot visually verify the runway and is strictly prohibited from crossing a lit stop bar under any circumstance." },
+      { text: "The pilot should treat the lit red stop bar as a Runway Guard Light and cross after coming to a complete 3-second stop", correct: false, exp: "Incorrect: Unlike yellow Runway Guard Lights, a red Stop Bar is an absolute barrier that cannot be crossed while illuminated." }
+    ]
+  },
+  {
+    topic: "Cross-System Synthesis",
+    q: "A pilot is taxiing in dense fog and encounters three different yellow in-pavement light configurations. Which sequence correctly matches each configuration to its meaning?",
+    options: [
+      { text: "Alternating green/yellow centerline = still inside runway area; 3 steady yellow pavement lights = taxiway holding/crossing point; row of flashing yellow pavement lights = runway directly ahead", correct: true, exp: "Correct: Alternating green/yellow centerline marks the runway environment; 3 steady yellow lights form a clearance bar at a holding/taxiway crossing point; flashing yellow pavement lights are in-pavement Runway Guard Lights warning of a runway ahead." },
+      { text: "Alternating green/yellow centerline = high-speed exit countdown; 3 steady yellow pavement lights = runway directly ahead; row of flashing yellow pavement lights = mandatory stop bar", correct: false, exp: "Incorrect: High-speed countdowns are 3-2-1 yellow RETIL lights, 3 steady yellow lights are clearance bars, and mandatory stop bars are red (never flashing yellow)." },
+      { text: "Alternating green/yellow centerline = ILS critical area clear; 3 steady yellow pavement lights = runway end caution zone; row of flashing yellow pavement lights = LAHSO hold point", correct: false, exp: "Incorrect: Yellow mixed into the centerline means NOT yet clear of the runway, and LAHSO lights are pulsing white on a runway." },
+      { text: "Alternating green/yellow centerline = water airport taxi lane; 3 steady yellow pavement lights = heliport perimeter; row of flashing yellow pavement lights = obstruction warning", correct: false, exp: "Incorrect: None of these three taxiway pavement systems relate to water airports, heliport perimeters, or vertical obstructions." }
+    ]
+  },
+  {
+    topic: "Cross-System Synthesis",
+    q: "Compare the two systems that protect runway entry points using red in-pavement lights: Runway Entrance Lights (part of RWSL) and Stop Bar Lights. Which distinction is accurate?",
+    options: [
+      { text: "Runway Entrance Lights are triggered automatically by surveillance computers when traffic is active on the runway, whereas Stop Bar Lights are controlled by ATC during visibility below 1,200 feet", correct: true, exp: "Correct: RWSL Runway Entrance Lights operate autonomously via airfield surveillance computers, while Stop Bar Lights are operated by ATC in low-visibility (<1,200 ft RVR) conditions alongside green lead-on lights." },
+      { text: "Runway Entrance Lights are used only outside the US, whereas Stop Bar Lights are used exclusively at 20 US airports", correct: false, exp: "Incorrect: RWSL is installed at 20 US airports, while Stop Bars are an international ICAO/FAA low-visibility standard." },
+      { text: "Runway Entrance Lights are elevated on posts beside the taxiway, whereas Stop Bar Lights are pulsing white bars on the runway", correct: false, exp: "Incorrect: Both Runway Entrance Lights and Stop Bar Lights feature red in-pavement lights across/along the taxiway entrance (with Stop Bars also having red post lights on each side)." },
+      { text: "Runway Entrance Lights outrank ATC voice clearances, whereas Stop Bar Lights turn off automatically when a plane approaches", correct: false, exp: "Incorrect: Stop Bars are the ATC-controlled barrier that outranks voice clearance until ATC turns them off; RWSL turns off automatically when the surveillance conflict clears (though ATC clearance is still required)." }
+    ]
+  },
+  {
+    topic: "Cross-System Synthesis",
+    q: "Which pair of airfield lighting systems both utilize the color green, yet convey fundamentally different operational messages?",
+    options: [
+      { text: "Threshold lights (marking the start of a landing runway) and taxiway centerline lights (marking the center path along a taxiway)", correct: true, exp: "Correct: Threshold lights shine green toward approaching aircraft to mark the beginning of the landing runway, while steady green in-pavement lights mark the centerline of a taxiway." },
+      { text: "Runway edge lights (marking the final 2,000 feet) and clearance bar lights (marking taxiway intersections)", correct: false, exp: "Incorrect: Both the final 2,000 feet of runway edge lights and clearance bar lights are yellow, not green." },
+      { text: "RETIL fixtures (counting down to high-speed exits) and Runway Guard Lights (marking runway intersections)", correct: false, exp: "Incorrect: Both RETIL and Runway Guard Lights are yellow, not green." },
+      { text: "Touchdown zone lights (marking the first 3,000 feet) and Land and Hold Short lights (marking intersecting runways)", correct: false, exp: "Incorrect: Both Touchdown Zone Lights and LAHSO lights are white, not green." }
+    ]
+  },
+  {
+    topic: "Cross-System Synthesis",
+    q: "A landing pilot rolls out down a precision instrument runway in fog and observes the following sequence of lights: (1) paired white bars straddling the centerline, (2) 3-2-1 yellow lights beside the centerline, (3) alternating red and white centerline lights, and (4) yellow runway edge lights. In what order along the runway length do these features typically appear?",
+    options: [
+      { text: "Touchdown zone lights begin first (at 100 ft), followed later by alternating red/white centerline lights (at 3,000 ft remaining) and yellow edge lights (at 2,000 ft remaining), with RETIL placed 300 ft before angled exits", correct: true, exp: "Correct: TDZL covers the first 3,000 ft (starting 100 ft past threshold); centerline lights start alternating red/white at 3,000 ft remaining; edge lights turn yellow at 2,000 ft remaining; RETIL sits in 3-2-1 spacing 300 ft prior to high-speed exits." },
+      { text: "Yellow edge lights begin at the threshold, followed by alternating red/white centerline lights at the midpoint, and touchdown zone lights in the final 1,000 feet", correct: false, exp: "Incorrect: Touchdown zone lights are at the approach/landing end, while yellow edge lights and alternating centerline lights warn of the departure/rollout end." },
+      { text: "RETIL lights appear before the threshold, followed by yellow edge lights in the first 2,000 feet, and touchdown zone lights in the final 3,000 feet", correct: false, exp: "Incorrect: Approach lights appear before the threshold; RETIL, TDZL, and yellow edge lights are all on the runway itself in the reverse order." },
+      { text: "Alternating red/white centerline lights run from the threshold to the midpoint, followed by solid white centerline lights in the final 2,000 feet", correct: false, exp: "Incorrect: Centerline lights start white and turn alternating red/white (3,000 ft remaining) then solid red (1,000 ft remaining)—never the reverse." }
+    ]
+  },
+  {
+    topic: "Cross-System Synthesis",
+    q: "Which of the following statements accurately distinguishes Runway End Identifier Lights (REIL) from Approach Lighting Systems (ALS)?",
+    options: [
+      { text: "ALS extends up to 3,000 feet out before the runway to guide pilots from instruments to visual flight, whereas REIL consists of just two synchronized white strobes flanking the runway corners to grab attention", correct: true, exp: "Correct: ALS is an extensive field of lights stretching up to 3,000 feet prior to the runway (often with 'the rabbit'), whereas REIL is a pair of synchronized white strobes on either side of the threshold." },
+      { text: "ALS consists of two red strobes on the runway corners, whereas REIL stretches 3,000 feet into the approach path with sequenced green flashers", correct: false, exp: "Incorrect: This reverses the two systems and misstates their colors—REIL is two white strobes at the threshold, while ALS stretches up to 3,000 feet prior to the runway." },
+      { text: "ALS is used only at non-instrument visual runways, whereas REIL is required exclusively on CAT III precision instrument runways", correct: false, exp: "Incorrect: Precision instrument runways use ALS up to 3,000 feet, while REIL is especially valuable where dark runways blend into city lights or haze." },
+      { text: "ALS flashes at 24–30 times per minute in white and green, whereas REIL flashes in Morse code 6–8 times per minute", correct: false, exp: "Incorrect: Those descriptions refer to rotating airport beacons and code beacons, not ALS or REIL." }
+    ]
+  },
+  {
+    topic: "Cross-System Synthesis",
+    q: "Consider all lighting systems that flash or pulse on an airfield. Which of the following systems is strictly STEADY-burning and NEVER flashes?",
+    options: [
+      { text: "Taxiway Clearance Bar Lights", correct: true, exp: "Correct: Clearance bar lights (three yellow lights set in the taxiway pavement) burn steadily and never flash, unlike Runway Guard Lights ('wigwags'), LAHSO lights, REIL, or beacons." },
+      { text: "Runway Guard Lights ('wigwags')", correct: false, exp: "Incorrect: Runway Guard Lights flash alternately on elevated posts or flash in-pavement to draw attention to a runway ahead." },
+      { text: "Land and Hold Short Lights (LAHSO)", correct: false, exp: "Incorrect: LAHSO lights are a row of pulsing white lights across a runway when active." },
+      { text: "Runway End Identifier Lights (REIL)", correct: false, exp: "Incorrect: REIL consists of two white strobes flashing in unison on either side of the runway start." }
+    ]
+  }
+];
+
+let quizQuestions = [];
+let currentIndex = 0;
+let userAnswers = new Array(50).fill(null);
+let skippedFlags = new Array(50).fill(false);
+let reviewFlags = new Array(50).fill(false);
+let timerInterval = null;
+let secondsRemaining = 50 * 60;
+let quizFinished = false;
+
+function shuffleArray(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function buildRandomizedQuiz() {
+  // Shuffle question order slightly or keep coherent progression while randomizing options with anti-streak
+  const qs = RAW_QUESTIONS.map((item, idx) => ({
+    id: idx + 1,
+    topic: item.topic,
+    q: item.q,
+    options: item.options.map(o => ({ ...o }))
+  }));
+
+  let prevCorrectPos = -1;
+
+  for (let i = 0; i < qs.length; i++) {
+    let shuffledOpts;
+    let correctPos;
+    let attempts = 0;
+
+    // Ensure consecutive questions NEVER have the same correct answer number (0-3)
+    do {
+      shuffledOpts = shuffleArray(qs[i].options);
+      correctPos = shuffledOpts.findIndex(o => o.correct);
+      attempts++;
+    } while (correctPos === prevCorrectPos && attempts < 50);
+
+    prevCorrectPos = correctPos;
+    qs[i].options = shuffledOpts;
+    qs[i].correctIndex = correctPos;
+  }
+
+  return qs;
+}
+
+function startQuiz() {
+  quizQuestions = buildRandomizedQuiz();
+  document.getElementById("intro-screen").classList.add("hidden");
+  document.getElementById("quiz-screen").classList.remove("hidden");
+  document.getElementById("hud").style.display = "flex";
+
+  buildNavigator();
+  renderQuestion(0);
+  startTimer();
+}
+
+function startTimer() {
+  updateTimerDisplay();
+  timerInterval = setInterval(() => {
+    secondsRemaining--;
+    updateTimerDisplay();
+    if (secondsRemaining <= 0) {
+      clearInterval(timerInterval);
+      finishQuiz("Time expired! The 50-minute examination period has ended and your answers have been automatically submitted.");
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const mins = Math.floor(Math.max(0, secondsRemaining) / 60);
+  const secs = Math.max(0, secondsRemaining) % 60;
+  document.getElementById("timer-display").textContent =
+    `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+
+  const box = document.getElementById("timer-box");
+  if (secondsRemaining <= 300) {
+    box.classList.remove("warning");
+    box.classList.add("danger");
+  } else if (secondsRemaining <= 600) {
+    box.classList.add("warning");
+  }
+}
+
+function buildNavigator() {
+  const grid = document.getElementById("q-grid");
+  grid.innerHTML = "";
+  for (let i = 0; i < quizQuestions.length; i++) {
+    const cell = document.createElement("button");
+    cell.className = "q-cell";
+    cell.id = `nav-cell-${i}`;
+    cell.textContent = i + 1;
+    cell.onclick = () => renderQuestion(i);
+    grid.appendChild(cell);
+  }
+  updateNavigatorStyles();
+}
+
+function updateNavigatorStyles() {
+  let answeredTotal = 0;
+  for (let i = 0; i < quizQuestions.length; i++) {
+    const cell = document.getElementById(`nav-cell-${i}`);
+    if (!cell) continue;
+    cell.className = "q-cell";
+    if (i === currentIndex) cell.classList.add("current");
+    if (userAnswers[i] !== null) {
+      cell.classList.add("answered");
+      answeredTotal++;
+    } else if (skippedFlags[i]) {
+      cell.classList.add("skipped");
+    }
+    if (reviewFlags[i]) {
+      cell.classList.add("flagged");
+    }
+  }
+  document.getElementById("answered-count").textContent = answeredTotal;
+}
+
+function renderQuestion(index) {
+  currentIndex = index;
+  const item = quizQuestions[index];
+
+  document.getElementById("q-number-label").textContent = `Question ${index + 1} of ${quizQuestions.length}`;
+  document.getElementById("q-topic-label").textContent = item.topic;
+  document.getElementById("q-text").textContent = item.q;
+
+  const flagBtn = document.getElementById("flag-btn");
+  if (reviewFlags[index]) {
+    flagBtn.classList.add("flagged");
+    flagBtn.textContent = "⚑ Flagged for Review";
+  } else {
+    flagBtn.classList.remove("flagged");
+    flagBtn.textContent = "⚑ Flag for Review";
+  }
+
+  const container = document.getElementById("options-container");
+  container.innerHTML = "";
+
+  item.options.forEach((opt, optIdx) => {
+    const btn = document.createElement("button");
+    btn.className = "option-item";
+    if (userAnswers[index] === optIdx) {
+      btn.classList.add("selected");
+    }
+    btn.innerHTML = `
+      <span class="option-num">${optIdx + 1}</span>
+      <span>${opt.text}</span>
+    `;
+    btn.onclick = () => selectOption(optIdx);
+    container.appendChild(btn);
+  });
+
+  document.getElementById("prev-btn").disabled = (index === 0);
+  document.getElementById("next-btn").disabled = (index === quizQuestions.length - 1);
+
+  updateNavigatorStyles();
+}
+
+function selectOption(optIdx) {
+  userAnswers[currentIndex] = optIdx;
+  skippedFlags[currentIndex] = false;
+  renderQuestion(currentIndex);
+}
+
+function skipQuestion() {
+  if (userAnswers[currentIndex] === null) {
+    skippedFlags[currentIndex] = true;
+  }
+  updateNavigatorStyles();
+  if (currentIndex < quizQuestions.length - 1) {
+    renderQuestion(currentIndex + 1);
+  } else {
+    const nextUnanswered = userAnswers.findIndex(a => a === null);
+    if (nextUnanswered !== -1) renderQuestion(nextUnanswered);
+  }
+}
+
+function toggleFlag() {
+  reviewFlags[currentIndex] = !reviewFlags[currentIndex];
+  renderQuestion(currentIndex);
+}
+
+function navigate(delta) {
+  const target = currentIndex + delta;
+  if (target >= 0 && target < quizQuestions.length) {
+    renderQuestion(target);
+  }
+}
+
+function confirmSubmit() {
+  const unansweredCount = userAnswers.filter(a => a === null).length;
+  let msg = "Are you sure you want to submit your examination for grading?";
+  if (unansweredCount > 0) {
+    msg = `You still have ${unansweredCount} unanswered question(s). Are you sure you want to submit now?`;
+  }
+  if (confirm(msg)) {
+    clearInterval(timerInterval);
+    finishQuiz("Submitted manually by examinee.");
+  }
+}
+
+function finishQuiz(reasonText) {
+  if (quizFinished) return;
+  quizFinished = true;
+
+  document.getElementById("quiz-screen").classList.add("hidden");
+  document.getElementById("hud").style.display = "none";
+  document.getElementById("results-screen").classList.remove("hidden");
+  document.getElementById("finish-reason").textContent = reasonText;
+
+  let correctCount = 0;
+  let incorrectCount = 0;
+  let unansweredCount = 0;
+
+  quizQuestions.forEach((item, idx) => {
+    const pick = userAnswers[idx];
+    if (pick === null) {
+      unansweredCount++;
+    } else if (pick === item.correctIndex) {
+      correctCount++;
+    } else {
+      incorrectCount++;
+    }
+  });
+
+  const pct = Math.round((correctCount / quizQuestions.length) * 100);
+  const usedSeconds = (50 * 60) - Math.max(0, secondsRemaining);
+  const usedMins = Math.floor(usedSeconds / 60);
+  const usedSecs = usedSeconds % 60;
+
+  document.getElementById("res-score").textContent = `${pct}%`;
+  document.getElementById("res-correct").textContent = correctCount;
+  document.getElementById("res-incorrect").textContent = incorrectCount;
+  document.getElementById("res-unanswered").textContent = unansweredCount;
+  document.getElementById("res-time").textContent = `${String(usedMins).padStart(2, "0")}:${String(usedSecs).padStart(2, "0")}`;
+
+  renderReviewList("all");
+}
+
+function filterResults(mode, btnEl) {
+  document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+  btnEl.classList.add("active");
+  renderReviewList(mode);
+}
+
+function renderReviewList(mode) {
+  const container = document.getElementById("review-container");
+  container.innerHTML = "";
+
+  quizQuestions.forEach((item, idx) => {
+    const pick = userAnswers[idx];
+    const isCorrect = pick === item.correctIndex;
+    const isUnanswered = pick === null;
+
+    if (mode === "correct" && !isCorrect) return;
+    if (mode === "incorrect" && isCorrect) return;
+
+    const card = document.createElement("div");
+    card.className = "review-item " + (isUnanswered ? "unanswered-card" : isCorrect ? "correct-card" : "incorrect-card");
+
+    const statusBadge = isUnanswered
+      ? `<span class="status-pill status-unanswered">UNANSWERED (Correct: Option ${item.correctIndex + 1})</span>`
+      : isCorrect
+        ? `<span class="status-pill status-correct">CORRECT (Option ${pick + 1})</span>`
+        : `<span class="status-pill status-incorrect">INCORRECT (Your Pick: Option ${pick + 1} | Correct: Option ${item.correctIndex + 1})</span>`;
+
+    let optionsHtml = "";
+    item.options.forEach((opt, optIdx) => {
+      let optClass = "review-opt";
+      let tags = "";
+      if (opt.correct) {
+        optClass += " is-correct";
+        tags += `<span class="opt-tag tag-correct">Correct Answer</span>`;
+      }
+      if (pick === optIdx && !opt.correct) {
+        optClass += " is-wrong-pick";
+        tags += `<span class="opt-tag tag-user">Your Selection</span>`;
+      } else if (pick === optIdx && opt.correct) {
+        tags += ` <span class="opt-tag tag-correct">Your Selection</span>`;
+      }
+
+      optionsHtml += `
+        <div class="${optClass}">
+          <div class="opt-head">
+            <span>Option ${optIdx + 1}: ${opt.text}</span>
+            <div>${tags}</div>
+          </div>
+          <div class="opt-exp">${opt.exp}</div>
+        </div>
+      `;
+    });
+
+    card.innerHTML = `
+      <div class="review-header">
+        <span>Question ${idx + 1} — ${item.topic}</span>
+        ${statusBadge}
+      </div>
+      <div class="review-q">${item.q}</div>
+      <div>${optionsHtml}</div>
+    `;
+
+    container.appendChild(card);
+  });
+}
+</script>
+</body>
+</html>

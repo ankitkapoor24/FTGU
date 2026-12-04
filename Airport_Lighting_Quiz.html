@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Airport Lighting Challenge Quiz – 50 Questions / 50 Minutes</title>
+<style>
+:root{--navy:#0b1d33;--navy2:#132c4c;--accent:#f5b301;--green:#1e9e5a;--red:#d64045;--blue:#2f7de1;--grey:#8a97a8;--bg:#eef2f7;--card:#fff;--text:#1b2633;}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+header{background:linear-gradient(90deg,var(--navy),var(--navy2));color:#fff;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+header h1{font-size:1.15rem;margin:0;font-weight:600;letter-spacing:.3px}
+header h1 span{color:var(--accent)}
+#timer{font-variant-numeric:tabular-nums;font-size:1.35rem;font-weight:700;background:rgba(255,255,255,.1);padding:6px 14px;border-radius:8px;display:none}
+#timer.warn{background:var(--red);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.7}}
+.wrap{max-width:1180px;margin:24px auto;padding:0 16px}
+.card{background:var(--card);border-radius:14px;box-shadow:0 2px 12px rgba(16,36,64,.08);padding:28px}
+.btn{border:none;border-radius:8px;padding:10px 18px;font-size:.95rem;font-weight:600;cursor:pointer;transition:.15s}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn-primary{background:var(--blue);color:#fff}.btn-primary:hover:not(:disabled){background:#1f66c2}
+.btn-ghost{background:#e3e9f1;color:var(--navy)}.btn-ghost:hover:not(:disabled){background:#d3dce8}
+.btn-warn{background:var(--accent);color:var(--navy)}
+.btn-danger{background:var(--red);color:#fff}
+.btn-success{background:var(--green);color:#fff}
+/* start */
+#start h2{margin-top:0;color:var(--navy)}
+#start ul{padding-left:20px}#start li{margin:6px 0}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.85rem;margin-top:8px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:middle;margin-right:5px}
+/* quiz layout */
+#quiz{display:none;grid-template-columns:1fr 300px;gap:20px}
+@media(max-width:900px){#quiz{grid-template-columns:1fr}}
+.qmeta{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:.85rem;color:var(--grey)}
+.topic{background:#e7f0fb;color:var(--blue);padding:3px 10px;border-radius:20px;font-weight:600}
+.progress{height:6px;background:#e3e9f1;border-radius:4px;overflow:hidden;margin-bottom:18px}
+.progress div{height:100%;background:var(--blue);width:0;transition:width .3s}
+#qtext{font-size:1.18rem;font-weight:600;margin:6px 0 20px;color:var(--navy)}
+.opt{display:flex;gap:14px;align-items:flex-start;border:2px solid #dfe6ef;border-radius:10px;padding:13px 16px;margin-bottom:12px;cursor:pointer;transition:.12s;background:#fff}
+.opt:hover{border-color:var(--blue);background:#f5f9ff}
+.opt.sel{border-color:var(--blue);background:#e9f2ff}
+.opt .let{flex:0 0 32px;height:32px;border-radius:50%;background:#e3e9f1;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--navy)}
+.opt.sel .let{background:var(--blue);color:#fff}
+.opt .txt{padding-top:4px}
+.nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:22px}
+.nav .grp{display:flex;gap:10px;flex-wrap:wrap}
+/* palette */
+.side h3{margin:0 0 10px;font-size:1rem;color:var(--navy)}
+.palette{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.pbtn{position:relative;border:2px solid #d3dce8;background:#fff;border-radius:7px;padding:7px 0;font-weight:700;cursor:pointer;color:var(--navy);font-size:.85rem}
+.pbtn.ans{background:var(--green);border-color:var(--green);color:#fff}
+.pbtn.skip{background:#fff4d6;border-color:var(--accent)}
+.pbtn.cur{outline:3px solid var(--blue);outline-offset:1px}
+.pbtn.flag::after{content:"";position:absolute;top:-5px;right:-5px;width:11px;height:11px;border-radius:50%;background:var(--red);border:2px solid #fff}
+.stats{font-size:.85rem;margin:14px 0;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.stats b{color:var(--navy)}
+/* modal */
+.modal-bg{position:fixed;inset:0;background:rgba(10,20,35,.55);display:none;align-items:center;justify-content:center;z-index:50}
+.modal{background:#fff;border-radius:14px;padding:26px;max-width:440px;width:92%}
+.modal h3{margin-top:0;color:var(--navy)}
+/* results */
+#results{display:none}
+.score-hero{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.ring{width:150px;height:150px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;font-weight:800;color:var(--navy)}
+.ring .in{width:118px;height:118px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .pct{font-size:2rem}.ring small{font-size:.75rem;color:var(--grey);font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(110px,1fr));gap:12px;flex:1}
+.kpi{background:#f4f7fb;border-radius:10px;padding:12px;text-align:center}
+.kpi .v{font-size:1.6rem;font-weight:800}.kpi .l{font-size:.78rem;color:var(--grey);text-transform:uppercase;letter-spacing:.5px}
+table.topics{width:100%;border-collapse:collapse;margin-top:18px;font-size:.9rem}
+table.topics th,table.topics td{padding:8px 10px;border-bottom:1px solid #e3e9f1;text-align:left}
+table.topics th{background:var(--navy);color:#fff;font-weight:600}
+.bar{height:8px;background:#e3e9f1;border-radius:4px;overflow:hidden;min-width:80px}.bar div{height:100%}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 14px}
+.filters .btn.active{background:var(--navy);color:#fff}
+.rev{border-left:6px solid var(--grey);margin-bottom:16px;padding:20px 22px}
+.rev.ok{border-left-color:var(--green)}.rev.bad{border-left-color:var(--red)}.rev.na{border-left-color:var(--accent)}
+.rev h4{margin:0 0 4px;color:var(--navy);font-size:1.02rem}
+.badge{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:12px;margin-left:6px;vertical-align:middle;text-transform:uppercase;letter-spacing:.4px}
+.b-ok{background:#dcf3e6;color:var(--green)}.b-bad{background:#fbe1e2;color:var(--red)}.b-na{background:#fff1cc;color:#9a6b00}
+.ropt{border:1px solid #e3e9f1;border-radius:8px;padding:10px 14px;margin:8px 0;font-size:.92rem}
+.ropt.correct{background:#eefaf3;border-color:#9fd9b8}
+.ropt.wrong{background:#fdf0f0;border-color:#efb1b3}
+.ropt .h{font-weight:600}.ropt .e{color:#4a5868;margin-top:3px}
+.tag{font-size:.7rem;font-weight:700;padding:1px 7px;border-radius:10px;margin-left:6px}
+.t-c{background:var(--green);color:#fff}.t-y{background:var(--blue);color:#fff}
+.small{font-size:.8rem;color:var(--grey)}
+</style>
+</head>
+<body>
+<header>
+  <h1>✈ Every Airport Light Explained — <span>Challenge Quiz</span></h1>
+  <div id="timer">50:00</div>
+</header>
+
+<div class="wrap">
+  <!-- START -->
+  <div id="start" class="card">
+    <h2>Airport Lighting Challenge: 50 Questions · 50 Minutes</h2>
+    <p>This quiz is based on the video <em>Every Airport Light Explained</em> (Field Manual): beacons, obstruction lights, the lighted windsock, approach lighting, REIL, PAPI/VASI, runway, taxiway and hold-position lighting, and runway status lights.</p>
+    <ul>
+      <li><b>50 unique questions</b>, each with four options and one correct answer.</li>
+      <li><b>50-minute countdown.</b> The quiz submits automatically when time runs out.</li>
+      <li><b>Skip freely.</b> Use <em>Skip</em>, <em>Previous</em>/<em>Next</em> or the question palette to return to any question at any time.</li>
+      <li><b>Flag</b> questions you want to review before submitting.</li>
+      <li>Question order and answer positions are <b>re-randomised on every page refresh</b>.</li>
+      <li>After you submit, you get a full review with an explanation for <b>every option</b>.</li>
+    </ul>
+    <div class="legend">
+      <span><i style="background:var(--green)"></i>Answered</span>
+      <span><i style="background:#fff4d6;border:2px solid var(--accent)"></i>Skipped / unanswered (visited)</span>
+      <span><i style="background:#fff;border:2px solid #d3dce8"></i>Not visited</span>
+      <span><i style="background:var(--red);border-radius:50%"></i>Flagged</span>
+    </div>
+    <p style="margin-top:22px"><button class="btn btn-primary" onclick="startQuiz()">Start Quiz ▶</button></p>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz">
+    <div class="card">
+      <div class="qmeta"><span id="qnum"></span><span class="topic" id="qtopic"></span></div>
+      <div class="progress"><div id="pbar"></div></div>
+      <div id="qtext"></div>
+      <div id="opts"></div>
+      <div class="nav">
+        <div class="grp">
+          <button class="btn btn-ghost" id="prevBtn" onclick="go(cur-1)">◀ Previous</button>
+          <button class="btn btn-ghost" onclick="clearAns()">Clear answer</button>
+          <button class="btn btn-ghost" id="flagBtn" onclick="toggleFlag()">⚑ Flag</button>
+        </div>
+        <div class="grp">
+          <button class="btn btn-warn" onclick="skipQ()">Skip ⤼</button>
+          <button class="btn btn-primary" id="nextBtn" onclick="go(cur+1)">Next ▶</button>
+        </div>
+      </div>
+      <p class="small" style="margin-top:14px">Keyboard: A–D to answer · ← / → to move · S to skip · F to flag</p>
+    </div>
+    <div class="card side">
+      <h3>Question Palette</h3>
+      <div class="palette" id="palette"></div>
+      <div class="stats">
+        <div>Answered: <b id="sAns">0</b></div>
+        <div>Unanswered: <b id="sUn">50</b></div>
+        <div>Flagged: <b id="sFlag">0</b></div>
+        <div>Skipped: <b id="sSkip">0</b></div>
+      </div>
+      <button class="btn btn-success" style="width:100%" onclick="confirmSubmit()">Submit Quiz</button>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="results">
+    <div class="card">
+      <h2 style="margin-top:0;color:var(--navy)" id="resTitle">Results</h2>
+      <div class="score-hero">
+        <div class="ring" id="ring"><div class="in"><div class="pct" id="rPct"></div><small id="rScore"></small></div></div>
+        <div class="kpis">
+          <div class="kpi"><div class="v" style="color:var(--green)" id="kC"></div><div class="l">Correct</div></div>
+          <div class="kpi"><div class="v" style="color:var(--red)" id="kI"></div><div class="l">Incorrect</div></div>
+          <div class="kpi"><div class="v" style="color:#c48a00" id="kU"></div><div class="l">Unanswered</div></div>
+          <div class="kpi"><div class="v" style="color:var(--navy)" id="kT"></div><div class="l">Time used</div></div>
+        </div>
+      </div>
+      <h3 style="margin:26px 0 0;color:var(--navy)">Performance by topic</h3>
+      <table class="topics"><thead><tr><th>Topic</th><th>Correct</th><th>Total</th><th style="width:35%">Score</th></tr></thead><tbody id="topicBody"></tbody></table>
+      <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="retake()">↻ Retake (new randomisation)</button>
+        <button class="btn btn-ghost" onclick="window.print()">🖨 Print results</button>
+      </div>
+    </div>
+    <div class="filters" id="filters">
+      <button class="btn btn-ghost active" data-f="all">All</button>
+      <button class="btn btn-ghost" data-f="ok">Correct</button>
+      <button class="btn btn-ghost" data-f="bad">Incorrect</button>
+      <button class="btn btn-ghost" data-f="na">Unanswered</button>
+    </div>
+    <div id="review"></div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal">
+  <div class="modal">
+    <h3>Submit quiz?</h3>
+    <p id="modalMsg"></p>
+    <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button class="btn btn-ghost" onclick="closeModal()">Keep working</button>
+      <button class="btn btn-success" onclick="closeModal();submitQuiz(false)">Submit now</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// First option in each "o" array is the CORRECT answer (shuffled at runtime).
+const QUESTIONS = [
+{t:"Airport Beacon",q:"At night you see a rotating beacon that shows two quick white flashes between each green flash. What does this identify?",o:[
+["A military airport","Correct. A dual-peaked (two quick) white flash between the green flashes is the signature of a military airfield."],
+["A civil land airport whose control tower is currently closed","Incorrect. A civil land airport shows a single white flash alternating with green, and a beacon never signals tower status."],
+["A lighted water airport","Incorrect. A water airport (seaplane base) is marked by alternating white and yellow flashes."],
+["A heliport located on an airport","Incorrect. Heliports use a green, yellow and white sequence, not double white flashes."]]},
+{t:"Airport Beacon",q:"A rotating beacon flashes alternating white and yellow. What type of facility is it marking?",o:[
+["A lighted water airport","Correct. White alternating with yellow identifies a lighted water airport (seaplane base)."],
+["A civil land airport","Incorrect. A civil land airport uses white alternating with green."],
+["A heliport","Incorrect. A heliport beacon shows green, yellow and white."],
+["An unlighted airport that has only a beacon for location purposes","Incorrect. The colour combination identifies airport type; it does not mean the runway is unlit."]]},
+{t:"Airport Beacon",q:"Which colour combination identifies a lighted heliport beacon?",o:[
+["Green, yellow and white","Correct. A heliport beacon flashes green, yellow and white in sequence."],
+["White and green with double white flashes","Incorrect. Double white flashes between greens indicate a military airport."],
+["White and yellow only","Incorrect. White and yellow alone marks a water airport."],
+["Red and white, flashing in sequence with obstruction lights","Incorrect. Red is used for obstruction lighting, not to identify heliports."]]},
+{t:"Airport Beacon",q:"How many times per minute does a beacon marking an airport normally flash?",o:[
+["24 to 30 times","Correct. Airport, landmark and airway beacons flash 24 to 30 times per minute."],
+["30 to 45 times per minute","Incorrect. 30 to 45 flashes per minute is the rate for beacons marking heliports."],
+["20 to 40 times, the same as an obstruction beacon","Incorrect. 20 to 40 flashes per minute is the rate for flashing aviation-red obstruction beacons."],
+["60 times","Incorrect. Roughly 60 per minute is the rate for high-intensity white lights on catenary support structures."]]},
+{t:"Heliport Lights",q:"How does the flash rate of a heliport beacon compare with that of an airport beacon?",o:[
+["It is faster: 30 to 45 flashes per minute","Correct. Heliport beacons flash 30 to 45 times per minute, faster than the 24 to 30 used for airports."],
+["It is slower: 12 to 20 flashes per minute","Incorrect. Heliport beacons flash faster than airport beacons, not slower."],
+["Identical, because only the colours differ between the two beacon types","Incorrect. Both the colours and the flash rate differ."],
+["It flashes continuously","Incorrect. A heliport beacon gives distinct flashes; it is not a steady light."]]},
+{t:"Airport Beacon",q:"An airport beacon's vertical light distribution makes it most effective within which band above the horizon?",o:[
+["1 to 10 degrees above the horizon","Correct. The beam is designed to be most effective 1 to 10 degrees above the horizon, though it can be seen well outside this band."],
+["Directly overhead only","Incorrect. The beacon is built to be seen from a distance at low elevation angles, not from overhead."],
+["10 to 30 degrees, the typical angle while circling to land at night","Incorrect. The most effective band is much lower: 1 to 10 degrees."],
+["0 to 1 degree","Incorrect. That band is too narrow; the published effective range is 1 to 10 degrees."]]},
+{t:"Airport Beacon",q:"In a Class D surface area the airport beacon is operating in daylight. What is the correct interpretation?",o:[
+["It often means weather is below basic VFR minimums, but pilots must not rely on it","Correct. Daytime operation often indicates visibility under 3 SM and/or a ceiling under 1,000 ft, but it is not required, so pilots must check the weather themselves."],
+["The airport is closed to all traffic","Incorrect. A daytime beacon does not indicate a closed airport."],
+["IFR conditions are officially in effect, and ATC is legally required to switch the beacon on to warn pilots","Incorrect. Nothing requires the beacon to operate in daylight, and many beacons are on photocells or timers."],
+["The control tower has closed for the day","Incorrect. Beacon operation does not show tower status."]]},
+{t:"Code Beacon",q:"What distinguishes a code beacon from a standard rotating airport beacon?",o:[
+["It flashes a Morse-code identifier so pilots can tell which location it marks","Correct. A code (identification) beacon flashes a coded signal that identifies a specific airport or landmark."],
+["It is always red","Incorrect. Code beacons are not defined by the colour red; red is associated with obstruction lighting."],
+["It is used only in daylight","Incorrect. Code beacons are night identification aids."],
+["It flashes much faster than any other beacon, signalling that the airport has an emergency","Incorrect. A code beacon identifies a location; it does not signal an emergency."]]},
+{t:"Heliport Lights",q:"At a lighted heliport, what colour are the in-pavement or elevated lights that outline the touchdown and lift-off area (TLOF)?",o:[
+["Green","Correct. The TLOF perimeter is outlined with green lights."],
+["Blue, the same as the taxiway edge lights used on airports","Incorrect. Blue is the taxiway edge colour, not the TLOF perimeter colour."],
+["Red","Incorrect. Red marks limits and obstructions, not the landing surface outline."],
+["Yellow and white alternating","Incorrect. The standard TLOF perimeter colour is green."]]},
+{t:"Obstruction Lights",q:"How fast do flashing aviation-red obstruction beacons normally flash?",o:[
+["20 to 40 flashes per minute","Correct. Flashing aviation-red obstruction beacons operate at 20 to 40 flashes per minute."],
+["24 to 30 flashes per minute","Incorrect. That is the airport beacon rate."],
+["About 60 flashes per minute, sequenced top-middle-bottom","Incorrect. About 60 per minute in sequence describes catenary-structure white lights."],
+["They burn steadily","Incorrect. Red obstruction systems use both steady red lights and flashing red beacons; the beacons flash."]]},
+{t:"Obstruction Lights",q:"A tall tower uses high-intensity flashing white obstruction lights. Which statement is true?",o:[
+["They flash by day and dim at night; orange-and-white paint may be omitted","Correct. They operate in daytime at high intensity, reduce intensity at twilight and night, and may replace red lights and orange/white paint."],
+["They operate only at night","Incorrect. High-intensity white lights are primarily a daytime system, with reduced intensity at night."],
+["They must always be used together with red lights and orange-and-white paint","Incorrect. When this system is used, red lights and paint markings may be omitted."],
+["They burn steady white","Incorrect. They are flashing lights, not steady-burning."]]},
+{t:"Obstruction Lights",q:"What is a 'dual lighting' obstruction system?",o:[
+["Red lights at night and high-intensity flashing white lights by day","Correct. Dual lighting combines aviation-red lights for night with flashing white lights for daytime."],
+["Two red beacons","Incorrect. Dual lighting refers to two systems used at different times of day, not two red beacons."],
+["Green and white lights that mark a structure located on airport property","Incorrect. Green and white is an airport beacon combination, not obstruction lighting."],
+["Steady white lights at all times","Incorrect. Dual lighting switches between red at night and white by day."]]},
+{t:"Obstruction Lights",q:"High-intensity white lights on the supports of a power line spanning a river flash in what pattern?",o:[
+["Middle, top, then bottom, at about 60 flashes per minute","Correct. Catenary support structures use a middle-top-bottom sequence at about 60 flashes per minute."],
+["Top to bottom, at 20 to 40 flashes per minute","Incorrect. The sequence starts with the middle light, and the rate is about 60 per minute."],
+["All together, at 24 to 30 flashes per minute","Incorrect. They flash in sequence, not simultaneously, and that rate belongs to airport beacons."],
+["Steady red on top with flashing white below, alternating every few seconds between the two","Incorrect. These structures use sequenced high-intensity white flashes."]]},
+{t:"Obstruction Lights",q:"An obstruction lit with an aviation-red lighting system is normally marked for daytime by what?",o:[
+["Aviation orange and white paint","Correct. Red-lit obstructions are normally painted aviation orange and white for daytime visibility."],
+["Blue reflectors","Incorrect. Blue reflectors are used for taxiway edges, not obstructions."],
+["Flashing green lights that run continuously from sunrise to sunset","Incorrect. Green is not an obstruction lighting colour."],
+["Nothing; no day marking is needed","Incorrect. Red-lit obstructions normally also need daytime paint marking."]]},
+{t:"Lighted Windsock",q:"On short final at night, the narrow (tail) end of a lighted wind cone points north. Where is the wind coming from?",o:[
+["From the south","Correct. The wide end faces into the wind and the tail points downwind, so a tail pointing north means a southerly wind."],
+["Northerly","Incorrect. The tail points the way the wind is blowing toward, not where it comes from."],
+["From the east or west, because a wind cone shows only crosswind","Incorrect. A wind cone shows the full wind direction, not just the crosswind."],
+["It cannot be determined","Incorrect. The direction of the tail gives the wind direction directly."]]},
+{t:"Lighted Windsock",q:"A standard FAA wind cone becomes fully extended at about what wind speed?",o:[
+["15 knots","Correct. A standard wind cone is designed to fully extend at about 15 knots."],
+["5 knots","Incorrect. At 5 knots the cone is only partly extended."],
+["25 knots","Incorrect. The cone is already fully extended well before 25 knots."],
+["Only when gusts exceed the aircraft's crosswind limit","Incorrect. Full extension relates to a fixed wind speed (about 15 knots), not to any aircraft limit."]]},
+{t:"Approach Lights",q:"What is the primary purpose of an approach lighting system (ALS)?",o:[
+["To help pilots change from instrument to visual flight for landing","Correct. An ALS is mainly intended to help pilots transition from instrument to visual references for landing."],
+["To mark the edges of the runway","Incorrect. Runway edge lights do that."],
+["To give vertical glide path guidance in place of an ILS glide slope","Incorrect. Vertical guidance comes from VGSIs such as PAPI, not from the ALS."],
+["To warn of terrain","Incorrect. An ALS does not warn of terrain."]]},
+{t:"Approach Lights",q:"For a precision instrument runway, how far does the ALS typically extend from the landing threshold into the approach area?",o:[
+["2,400 to 3,000 ft","Correct. Precision instrument runways typically have 2,400 to 3,000 ft of approach lighting."],
+["1,400 to 1,500 ft","Incorrect. That is the typical length for nonprecision instrument runways."],
+["About 500 ft, as on a typical visual runway","Incorrect. Precision ALS installations are much longer."],
+["5,000 ft or more","Incorrect. A precision ALS is normally 2,400 to 3,000 ft long."]]},
+{t:"Approach Lights",q:"How do sequenced flashing lights in an approach lighting system appear to a pilot on final?",o:[
+["A ball of light moving toward the runway twice a second","Correct. Sequenced flashers look like a ball of light travelling toward the runway at high speed, twice a second."],
+["A steady white bar","Incorrect. Sequenced flashers flash in order; they are not steady."],
+["Alternating red and green flashes across the approach path in a pattern","Incorrect. Sequenced flashers are white and run along the extended centreline."],
+["A slow pulse away from the runway","Incorrect. They run toward the runway, and quickly."]]},
+{t:"Approach Lights",q:"At DA on an ILS, the only visual reference you can see is the approach lighting system. Under 14 CFR 91.175, what may you do?",o:[
+["Descend to 100 ft above TDZE, unless red terminating or side row bars are visible","Correct. Approach lights alone allow descent to 100 ft above touchdown zone elevation, unless the red terminating bars or red side row bars are also distinctly visible."],
+["Continue to touch down","Incorrect. Approach lights alone do not allow descent to the runway."],
+["Nothing; you must execute a missed approach immediately, because approach lights never count","Incorrect. The ALS is an allowed visual reference, with a 100 ft limit."],
+["Descend to 50 ft above the TDZE","Incorrect. The limit is 100 ft above TDZE, not 50 ft."]]},
+{t:"Approach Lights",q:"Red side row bars in the inner part of the approach lighting are a feature of which system?",o:[
+["ALSF-2, which serves CAT II/III runways","Correct. ALSF-2 includes red side row bars in its inner section and supports CAT II/III operations."],
+["MALSR","Incorrect. MALSR is a medium-intensity system without red side row bars."],
+["ODALS, the omnidirectional system used on nonprecision runways","Incorrect. ODALS uses only seven omnidirectional flashing lights."],
+["REIL","Incorrect. REIL is just a pair of flashing lights at the threshold."]]},
+{t:"Approach Lights",q:"What is an omnidirectional approach lighting system (ODALS) made up of?",o:[
+["Seven flashers: five on the extended centreline, two at the threshold","Correct. ODALS uses five sequenced flashing lights on the extended centreline plus two flashing lights at the threshold."],
+["A single rotating beacon","Incorrect. ODALS is made up of several flashing lights in the approach area."],
+["Steady white crossbars with red terminating bars along a 3,000 ft centreline","Incorrect. That describes a high-intensity precision ALS, not ODALS."],
+["Four lights at the runway side","Incorrect. Four lights beside the runway describes a PAPI."]]},
+{t:"Approach Lights",q:"In 'MALSR', what does the 'R' stand for?",o:[
+["Runway alignment indicator lights","Correct. MALSR is a Medium-intensity ALS with Runway alignment indicator lights (sequenced flashers)."],
+["Red","Incorrect. The R does not refer to a colour."],
+["Runway end identifier lights, mounted on each side of the threshold","Incorrect. Those are REILs, a separate system."],
+["Reduced intensity","Incorrect. The 'M' already shows that MALSR is medium intensity."]]},
+{t:"REIL",q:"What does a Runway End Identifier Lights (REIL) system consist of?",o:[
+["Two synchronised flashing white lights, one on each side of the threshold","Correct. A REIL is a pair of synchronised flashing lights placed on each side of the runway threshold."],
+["Four PAPI boxes","Incorrect. PAPI is a separate glide path system."],
+["A row of steady red lights across the full width of the runway at its departure end","Incorrect. Those are runway end lights."],
+["Green threshold lights","Incorrect. Threshold lights are steady green, not flashing."]]},
+{t:"REIL",q:"In which situation is a REIL particularly effective?",o:[
+["A runway surrounded by lots of other lighting or lacking contrast with the terrain","Correct. REILs quickly identify the approach end where other lights clutter the view, contrast is poor, or visibility is reduced."],
+["Showing the glide path angle","Incorrect. REILs give no vertical guidance."],
+["Showing the taxiway exit point to the pilot after landing on a long runway at night","Incorrect. Lead-off lights do this, not REILs."],
+["Showing wind direction","Incorrect. The wind cone shows wind direction."]]},
+{t:"PAPI",q:"On final, the PAPI shows one white light and three red lights. What does this mean?",o:[
+["Slightly below the glide path (about 2.8 degrees)","Correct. One white and three red means slightly low, at about 2.8 degrees."],
+["On the glide path","Incorrect. On glide path is two white and two red."],
+["Slightly above the glide path (about 3.2 degrees), so reduce pitch slightly","Incorrect. Slightly high is three white and one red."],
+["Well below","Incorrect. Well below (under 2.5 degrees) is four red."]]},
+{t:"PAPI",q:"All four PAPI lights appear white. What approach angle does this indicate?",o:[
+["More than 3.5 degrees","Correct. Four white lights mean you are well above the glide path, at more than about 3.5 degrees."],
+["About 3.2 degrees","Incorrect. About 3.2 degrees shows three white and one red."],
+["Less than 2.5 degrees, which means you must climb immediately","Incorrect. Below 2.5 degrees shows four red, not four white."],
+["Exactly 3 degrees","Incorrect. On a 3-degree path the PAPI shows two white and two red."]]},
+{t:"PAPI",q:"What is the approximate effective visual range of a PAPI?",o:[
+["About 5 miles by day and up to 20 miles at night","Correct. A PAPI is usable to about 5 miles in daytime and up to 20 miles at night."],
+["About 1 mile by day","Incorrect. A PAPI can be seen much further away than that."],
+["About 20 miles by day and up to 50 miles at night in clear air","Incorrect. These figures greatly overstate its range."],
+["Visible only below 500 ft","Incorrect. A PAPI is visible well before short final."]]},
+{t:"PAPI",q:"On which side of the runway is a PAPI normally installed?",o:[
+["The left side","Correct. A PAPI is normally installed on the left side of the runway, although it can be on the right or both sides."],
+["Always both sides","Incorrect. Both sides is possible but not the normal arrangement."],
+["Directly on the runway centreline, about 1,000 ft beyond the threshold","Incorrect. PAPI boxes sit beside the runway, not on the centreline."],
+["Always the right side","Incorrect. The right side is non-standard."]]},
+{t:"VASI",q:"Unless otherwise published, a VASI glide path gives safe obstruction clearance within what area?",o:[
+["Within ±10 degrees of the extended centreline, out to 4 NM","Correct. VASI obstruction clearance is assured within ±10 degrees of the extended centreline and up to 4 NM from the threshold."],
+["Anywhere within 10 NM","Incorrect. The guaranteed area is much smaller."],
+["Within ±35 degrees of the centreline, out to 10 NM in any direction from the airport","Incorrect. The lateral and distance limits are much tighter."],
+["Only inside the airport boundary fence","Incorrect. Coverage extends to 4 NM from the threshold."]]},
+{t:"VASI",q:"A three-bar VASI provides two glide paths. Who is the upper glide path (middle and far bars) intended for?",o:[
+["High-cockpit, long-bodied aircraft such as wide-body jets","Correct. The upper path, about 1/4 degree higher, gives proper wheel clearance for aircraft with high cockpits."],
+["Light aircraft only","Incorrect. Light aircraft normally use the lower glide path."],
+["Helicopters making steep approaches to a heliport located near the runway end","Incorrect. A three-bar VASI is not a helicopter approach aid."],
+["Night operations only","Incorrect. Both glide paths are available day and night."]]},
+{t:"VASI",q:"A tri-colour VASI shows amber. Where are you?",o:[
+["Above the glide path","Correct. On a tri-colour VASI, amber means above the glide path, green means on it, and red means below."],
+["On the glide path","Incorrect. On glide path is green."],
+["Below the glide path, so you should add power and raise the nose right away","Incorrect. Below the glide path is red."],
+["Off the runway centreline","Incorrect. Tri-colour VASI gives vertical guidance only."]]},
+{t:"VASI",q:"On a pulsating VASI (PVASI), what does a pulsating white light indicate?",o:[
+["Above the glide path","Correct. On a PVASI, pulsating white means above the glide path."],
+["On the glide path","Incorrect. On glide path is shown by steady white (or alternating red and white on some units)."],
+["Below the glide path, where you should expect the light to turn red soon","Incorrect. Below the glide path is shown by pulsating red."],
+["Landing is not permitted","Incorrect. A PVASI gives glide path information only."]]},
+{t:"VGSI Rules",q:"Approaching a runway served by a visual glide slope indicator at an airport with an operating control tower, what must an airplane do?",o:[
+["Stay at or above the VGSI glide path until lower is needed to land","Correct. Under 14 CFR 91.129, an airplane must stay at or above the VGSI glide path until a lower altitude is needed for a safe landing."],
+["Ignore the VGSI","Incorrect. The rule requires pilots to respect the glide path."],
+["Fly below the glide path so the aircraft touches down as early as possible on the runway","Incorrect. Flying below the glide path reduces obstacle clearance."],
+["Request ATC permission","Incorrect. No ATC request is needed; the requirement is regulatory."]]},
+{t:"Runway Edge Lights",q:"On an instrument runway, edge lights change from white to yellow over what part of the runway?",o:[
+["The last 2,000 ft or last half, whichever is less","Correct. Yellow replaces white over the last 2,000 ft or half the runway length, whichever is less, forming a caution zone."],
+["The last 1,000 ft","Incorrect. 1,000 ft relates to the all-red section of the centreline lights."],
+["The entire length of any runway that is 5,000 ft or longer, including the touchdown zone","Incorrect. The yellow caution zone covers only the far end of the runway."],
+["The first 2,000 ft","Incorrect. The caution zone is at the departure end, not the start."]]},
+{t:"Threshold & End Lights",q:"After rollout you see a line of red lights across the runway ahead, while pilots landing the other way see green from the same fixtures. What are they?",o:[
+["Threshold and runway end lights with split lenses","Correct. Split-lens fixtures show green toward the approach (threshold) and red toward the runway (runway end)."],
+["A stop bar","Incorrect. Stop bars are on taxiways at holding positions, not across the runway end."],
+["Takeoff Hold Lights that are warning you another aircraft is crossing ahead","Incorrect. THLs are two rows along the centreline, not a line across the runway end."],
+["Clearance bar lights","Incorrect. Clearance bars are three yellow lights on taxiways."]]},
+{t:"Runway Centreline Lights",q:"When viewed from the landing threshold, how are runway centreline lights colour-coded?",o:[
+["White, then alternating red and white from 3,000 ft remaining, then all red for the last 1,000 ft","Correct. Centreline lights are white until 3,000 ft remain, alternate red and white for the next 2,000 ft, and are all red for the final 1,000 ft."],
+["All white","Incorrect. Centreline lights change colour near the end of the runway."],
+["Yellow for the final 2,000 ft","Incorrect. That describes the edge-light caution zone, not the centreline lights."],
+["Green, then yellow, then red in thirds","Incorrect. The coding is based on fixed distances remaining, not thirds of the runway."]]},
+{t:"Touchdown Zone Lights",q:"Where do touchdown zone lights (TDZL) start and end?",o:[
+["From 100 ft past the threshold to 3,000 ft past it, or midpoint if less","Correct. TDZL begins 100 ft beyond the threshold and ends at 3,000 ft or the runway midpoint, whichever is less."],
+["Along the whole runway","Incorrect. TDZL covers only the touchdown zone."],
+["From the displaced threshold out to the runway end, as a single continuous line of green","Incorrect. TDZL consists of two rows of steady white transverse light bars."],
+["Only the last 1,000 ft","Incorrect. They mark the touchdown zone, not the end of the runway."]]},
+{t:"Runway Edge Lights",q:"What are runway edge lights (HIRL, MIRL and LIRL) classified by?",o:[
+["The intensity or brightness they can produce","Correct. Edge lights are classified as high, medium or low intensity."],
+["Colour","Incorrect. They are white (with a yellow caution zone) whatever their class."],
+["The type of approach published, such as precision, nonprecision or visual","Incorrect. Classification is by intensity, not approach type."],
+["Pilot control","Incorrect. Pilot control does not determine the HIRL, MIRL or LIRL class."]]},
+{t:"LAHSO Lights",q:"What do land and hold short (LAHSO) lights look like?",o:[
+["A row of pulsing white in-pavement lights across the runway","Correct. LAHSO lights are a row of pulsing white in-pavement lights across the runway at the hold-short point."],
+["Steady red lights","Incorrect. Steady red in-pavement lights across a taxiway form a stop bar."],
+["Alternating green and yellow lights curving away from the runway toward a taxiway","Incorrect. These describe lead-off lights."],
+["Blue lights","Incorrect. Blue is the taxiway edge colour."]]},
+{t:"Pilot-Controlled Lighting",q:"Using pilot-controlled lighting (PCL), you want medium intensity. What do you do?",o:[
+["Key the mic five times within five seconds","Correct. Five clicks within five seconds selects medium (or lower) intensity; the lights then stay on for about 15 minutes."],
+["Key the mic three times","Incorrect. Three clicks selects the lowest intensity."],
+["Key the mic seven times within five seconds, then wait for the lights to dim automatically","Incorrect. Seven clicks selects the highest intensity, and the lights do not dim to medium on their own."],
+["Ask the FSS","Incorrect. PCL is activated by the pilot on the published CTAF or PCL frequency."]]},
+{t:"Taxiway Lights",q:"While taxiing at night you see blue lights along both sides and green lights along the middle of the pavement. What are they?",o:[
+["Taxiway edge lights (blue) and taxiway centreline lights (green)","Correct. Taxiway edges are outlined in blue and taxiway centrelines are steady green."],
+["Runway edge and threshold lights","Incorrect. Runway edges are white, and green threshold lights run across the runway, not along it."],
+["Runway guard lights (blue) with lead-off lights (green) marking the exit","Incorrect. Runway guard lights are yellow."],
+["Heliport TLOF lights","Incorrect. A TLOF is outlined by a green perimeter, not blue edges."]]},
+{t:"Taxiway Lights",q:"Exiting the runway, you follow alternating green and yellow centreline lights. What do they tell you?",o:[
+["You are still inside the runway area or ILS critical area until they end","Correct. Lead-off lights alternate green and yellow from the runway centreline to the runway holding position or ILS critical area boundary."],
+["Stop immediately","Incorrect. Lead-off lights guide you off the runway; they do not order a stop."],
+["You have already fully cleared the runway and may stop at any point to run the checklist","Incorrect. While you are on the alternating section you may not yet be clear."],
+["The taxiway is closed","Incorrect. Lead-off lights do not show a closure."]]},
+{t:"Taxiway Lights",q:"What are clearance bar lights?",o:[
+["Three steady yellow in-pavement lights at a holding position or taxiway intersection","Correct. Clearance bars make holding positions more visible in low visibility and can mark intersecting taxiways at night."],
+["Pairs of flashing yellow lights","Incorrect. Those are elevated runway guard lights."],
+["A row of red lights across the whole taxiway that ATC turns off to clear you onto the runway","Incorrect. That describes a stop bar."],
+["Blue edge lights","Incorrect. Blue edge lights outline the taxiway."]]},
+{t:"Runway Guard Lights",q:"What do elevated runway guard lights ('wig-wags') look like?",o:[
+["A pair of alternately flashing yellow lights on each side of the taxiway","Correct. Elevated runway guard lights are two alternately flashing yellow lights on each side of the taxiway at the runway holding position."],
+["Steady red lights","Incorrect. Steady red lights are stop bar side lights."],
+["A single green light that flashes rapidly when ATC clears you to enter the runway","Incorrect. Runway guard lights do not signal clearance."],
+["Blue strobes","Incorrect. Runway guard lights are yellow."]]},
+{t:"Stop Bar",q:"ATC clears you to cross a runway, but the red stop bar in front of you is still lit. What should you do?",o:[
+["Hold short and contact ATC; never cross a lit stop bar","Correct. Aircraft must never cross an illuminated stop bar, even with a clearance; contact ATC to resolve the conflict."],
+["Cross, because the clearance takes priority","Incorrect. A clearance does not authorise crossing a lit red stop bar."],
+["Cross slowly, using extra caution and keeping a close eye out for landing traffic on both sides","Incorrect. Extra caution does not make crossing a lit stop bar acceptable."],
+["Flash your landing lights","Incorrect. Use the radio and hold short."]]},
+{t:"Stop Bar",q:"What does a stop bar consist of?",o:[
+["A row of steady red in-pavement lights across the taxiway, plus red lights at each side","Correct. A stop bar has a row of unidirectional, steady red in-pavement lights across the whole taxiway, plus elevated steady red lights on each side."],
+["Flashing yellow lights","Incorrect. Flashing yellow lights are runway guard lights."],
+["A row of pulsing white lights across the runway at the point where landing aircraft must hold short","Incorrect. That describes LAHSO lights."],
+["Three yellow lights","Incorrect. Three yellow lights form a clearance bar."]]},
+{t:"Runway Status Lights",q:"Runway Entrance Lights (RELs) turn red on the taxiway centreline as you approach a runway. What does this mean?",o:[
+["It is unsafe to enter or cross; stop at the hold line","Correct. Lit RELs show the runway is unsafe to enter or cross because of high-speed traffic or traffic on final."],
+["You are cleared to cross","Incorrect. RELs never show clearance; they are a warning."],
+["The runway is permanently closed, and you should taxi back to the ramp to wait it out","Incorrect. RELs react to traffic in real time; they do not show a closure."],
+["Contact ground control","Incorrect. The immediate action is to stop."]]},
+{t:"Runway Status Lights",q:"Lined up and waiting for takeoff, you see two rows of red in-pavement lights along the centreline ahead. What should you do?",o:[
+["Stop or stay stopped; the runway ahead is occupied (Takeoff Hold Lights)","Correct. Lit Takeoff Hold Lights mean the runway ahead is occupied and unsafe for takeoff, even if you hold a clearance."],
+["Take off if cleared","Incorrect. You must not begin the takeoff roll while the THLs are lit."],
+["Take off quickly, because the lights show a wake turbulence delay has now ended","Incorrect. THLs show the runway is unsafe, not that a delay has ended."],
+["Ignore them","Incorrect. THLs are a safety warning that must be obeyed."]]},
+{t:"Runway Status Lights",q:"Runway Status Lights (RELs and THLs) go out. What does that mean?",o:[
+["Nothing on its own; you still need an ATC clearance","Correct. RWSL is an automatic, advisory system. Lights going out does not replace an ATC clearance."],
+["You are cleared","Incorrect. Lights going out is never a clearance."],
+["You may proceed without talking to ATC, as long as no other traffic is visible to you","Incorrect. An ATC clearance is still required."],
+["The system has failed","Incorrect. The lights go out normally when no conflict is detected."]]}
+];
+
+
+
+const DURATION = 50*60;           // 50 minutes
+const LETTERS = ["A","B","C","D"];
+let quiz = [], answers = [], flags = [], visited = [], cur = 0;
+let remaining = DURATION, timerId = null, startTime = 0, finished = false;
+
+function rnd(n){ // crypto-strength random integer in [0,n)
+  if (window.crypto && crypto.getRandomValues){const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n;}
+  return Math.floor(Math.random()*n);
+}
+function shuffle(arr){for(let i=arr.length-1;i>0;i--){const j=rnd(i+1);[arr[i],arr[j]]=[arr[j],arr[i]];}return arr;}
+
+/* Build a fresh randomised quiz:
+   - question order shuffled (no repeats: each of the 50 questions used exactly once)
+   - correct answer placed at a random position that differs from the previous question's correct position */
+function buildQuiz(){
+  const order = shuffle([...Array(QUESTIONS.length).keys()]);
+  let prev = -1;
+  quiz = order.map(idx=>{
+    const src = QUESTIONS[idx];
+    const choices = [0,1,2,3].filter(p=>p!==prev);
+    const pos = choices[rnd(choices.length)];
+    prev = pos;
+    const distractors = shuffle(src.o.slice(1).map(o=>({text:o[0],expl:o[1],correct:false})));
+    const opts = [];
+    for(let p=0;p<4;p++) opts.push(p===pos ? {text:src.o[0][0],expl:src.o[0][1],correct:true} : distractors.shift());
+    return {topic:src.t, q:src.q, opts, ans:pos};
+  });
+  answers = Array(quiz.length).fill(null);
+  flags = Array(quiz.length).fill(false);
+  visited = Array(quiz.length).fill(false);
+}
+
+function startQuiz(){
+  document.getElementById("start").style.display="none";
+  document.getElementById("quiz").style.display="grid";
+  const t=document.getElementById("timer"); t.style.display="block";
+  startTime = Date.now();
+  const end = startTime + DURATION*1000;
+  timerId = setInterval(()=>{
+    remaining = Math.max(0, Math.round((end-Date.now())/1000));
+    renderTimer();
+    if(remaining<=0){ clearInterval(timerId); submitQuiz(true); }
+  },250);
+  renderPalette(); go(0); renderTimer();
+}
+function fmt(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");}
+function renderTimer(){
+  const t=document.getElementById("timer"); t.textContent="⏱ "+fmt(remaining);
+  t.classList.toggle("warn", remaining<=300 && !finished);
+}
+
+function go(i){
+  if(i<0||i>=quiz.length) return;
+  cur=i; visited[i]=true;
+  const q=quiz[i];
+  document.getElementById("qnum").textContent=`Question ${i+1} of ${quiz.length}`;
+  document.getElementById("qtopic").textContent=q.topic;
+  document.getElementById("qtext").textContent=q.q;
+  const box=document.getElementById("opts"); box.innerHTML="";
+  q.opts.forEach((o,k)=>{
+    const d=document.createElement("div");
+    d.className="opt"+(answers[i]===k?" sel":"");
+    d.innerHTML=`<div class="let">${LETTERS[k]}</div><div class="txt"></div>`;
+    d.querySelector(".txt").textContent=o.text;
+    d.onclick=()=>choose(k);
+    box.appendChild(d);
+  });
+  document.getElementById("prevBtn").disabled = i===0;
+  document.getElementById("nextBtn").disabled = i===quiz.length-1;
+  document.getElementById("flagBtn").textContent = flags[i] ? "⚑ Unflag" : "⚑ Flag";
+  renderPalette();
+}
+function choose(k){answers[cur]=k; go(cur);}
+function clearAns(){answers[cur]=null; go(cur);}
+function toggleFlag(){flags[cur]=!flags[cur]; go(cur);}
+function skipQ(){
+  // jump to next unanswered question (wraps around); otherwise just move forward
+  for(let s=1;s<=quiz.length;s++){const j=(cur+s)%quiz.length; if(answers[j]===null && j!==cur){go(j);return;}}
+  if(cur<quiz.length-1) go(cur+1);
+}
+function renderPalette(){
+  const p=document.getElementById("palette"); p.innerHTML="";
+  let a=0,f=0,sk=0;
+  quiz.forEach((_,i)=>{
+    const b=document.createElement("button");
+    let c="pbtn";
+    if(answers[i]!==null){c+=" ans";a++;} else if(visited[i] && i!==cur){c+=" skip";sk++;}
+    if(flags[i]){c+=" flag";f++;}
+    if(i===cur) c+=" cur";
+    b.className=c; b.textContent=i+1; b.onclick=()=>go(i); p.appendChild(b);
+  });
+  document.getElementById("sAns").textContent=a;
+  document.getElementById("sUn").textContent=quiz.length-a;
+  document.getElementById("sFlag").textContent=f;
+  document.getElementById("sSkip").textContent=sk;
+  document.getElementById("pbar").style.width=(a/quiz.length*100)+"%";
+}
+
+function confirmSubmit(){
+  const un=answers.filter(x=>x===null).length, fl=flags.filter(Boolean).length;
+  let m=`You have answered ${quiz.length-un} of ${quiz.length} questions.`;
+  if(un) m+=` <b>${un} unanswered</b> will be marked incorrect.`;
+  if(fl) m+=` ${fl} question(s) are still flagged.`;
+  m+=` Time remaining: ${fmt(remaining)}.`;
+  document.getElementById("modalMsg").innerHTML=m;
+  document.getElementById("modal").style.display="flex";
+}
+function closeModal(){document.getElementById("modal").style.display="none";}
+
+function submitQuiz(timeUp){
+  if(finished) return; finished=true;
+  clearInterval(timerId); renderTimer();
+  const used = Math.min(DURATION, Math.round((Date.now()-startTime)/1000));
+  document.getElementById("quiz").style.display="none";
+  document.getElementById("results").style.display="block";
+  let c=0,inc=0,un=0; const topics={};
+  quiz.forEach((q,i)=>{
+    topics[q.topic]=topics[q.topic]||{c:0,t:0}; topics[q.topic].t++;
+    if(answers[i]===null) un++;
+    else if(answers[i]===q.ans){c++;topics[q.topic].c++;}
+    else inc++;
+  });
+  const pct=Math.round(c/quiz.length*100);
+  const col = pct>=80?"var(--green)":pct>=60?"var(--accent)":"var(--red)";
+  document.getElementById("resTitle").textContent = timeUp ? "⏰ Time's up! Your results" : "Your results";
+  document.getElementById("ring").style.background=`conic-gradient(${col} ${pct*3.6}deg,#e3e9f1 0)`;
+  document.getElementById("rPct").textContent=pct+"%";
+  document.getElementById("rScore").textContent=`${c} / ${quiz.length}`;
+  document.getElementById("kC").textContent=c;
+  document.getElementById("kI").textContent=inc;
+  document.getElementById("kU").textContent=un;
+  document.getElementById("kT").textContent=fmt(used);
+  const tb=document.getElementById("topicBody"); tb.innerHTML="";
+  Object.keys(topics).sort().forEach(k=>{
+    const v=topics[k], p=Math.round(v.c/v.t*100), bc=p>=80?"var(--green)":p>=50?"var(--accent)":"var(--red)";
+    tb.innerHTML+=`<tr><td>${k}</td><td>${v.c}</td><td>${v.t}</td><td><div class="bar"><div style="width:${p}%;background:${bc}"></div></div><span class="small">${p}%</span></td></tr>`;
+  });
+  renderReview("all");
+  document.querySelectorAll("#filters .btn").forEach(b=>b.onclick=()=>{
+    document.querySelectorAll("#filters .btn").forEach(x=>x.classList.remove("active"));
+    b.classList.add("active"); renderReview(b.dataset.f);
+  });
+  window.scrollTo(0,0);
+}
+function esc(s){return s.replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));}
+function renderReview(filter){
+  const r=document.getElementById("review"); r.innerHTML="";
+  quiz.forEach((q,i)=>{
+    const ua=answers[i], st = ua===null?"na":(ua===q.ans?"ok":"bad");
+    if(filter!=="all" && filter!==st) return;
+    const badge = st==="ok"?'<span class="badge b-ok">Correct</span>':st==="bad"?'<span class="badge b-bad">Incorrect</span>':'<span class="badge b-na">Unanswered</span>';
+    let h=`<div class="card rev ${st}"><div class="small">${esc(q.topic)}</div><h4>Q${i+1}. ${esc(q.q)} ${badge}</h4>`;
+    h+=`<div class="small">Your answer: <b>${ua===null?"—":LETTERS[ua]}</b> · Correct answer: <b>${LETTERS[q.ans]}</b></div>`;
+    q.opts.forEach((o,k)=>{
+      const cls = o.correct ? "correct" : (ua===k ? "wrong" : "");
+      const tags = (o.correct?'<span class="tag t-c">Correct answer</span>':'') + (ua===k?'<span class="tag t-y">Your choice</span>':'');
+      h+=`<div class="ropt ${cls}"><div class="h">${LETTERS[k]}. ${esc(o.text)} ${tags}</div><div class="e">${esc(o.expl)}</div></div>`;
+    });
+    r.innerHTML+=h+"</div>";
+  });
+  if(!r.innerHTML) r.innerHTML='<div class="card">No questions in this category.</div>';
+}
+function retake(){ finished=true; location.reload(); }
+
+document.addEventListener("keydown",e=>{
+  if(document.getElementById("quiz").style.display!=="grid"||finished) return;
+  const k=e.key.toUpperCase();
+  if(["A","B","C","D"].includes(k)) choose(LETTERS.indexOf(k));
+  else if(e.key==="ArrowRight") go(cur+1);
+  else if(e.key==="ArrowLeft") go(cur-1);
+  else if(k==="S") skipQ();
+  else if(k==="F") toggleFlag();
+});
+window.addEventListener("beforeunload",e=>{ if(timerId && !finished){e.preventDefault();e.returnValue="";} });
+
+buildQuiz();
+</script>
+</body>
+</html>
